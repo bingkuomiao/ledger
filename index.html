@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.4.0">
+  <meta name="app-version" content="2.4.1">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -1586,7 +1586,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.4.0</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.4.1</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-11-21</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1719,7 +1719,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.4.0';
+var APP_VERSION = '2.4.1';
 var APP_BUILD = '2026-11-21';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
@@ -4159,7 +4159,10 @@ async function vChangePw(){
     var ver;
     try{ ver=await vOpenRow(old,oldKeys,vrow); }catch(e){ vChpwErr('当前密码不正确'); return; }
     if(!ver||ver.v!==V_VERIFIER){ vChpwErr('当前密码不正确'); return; }
-    var nsalt=VaultCrypto.b64e(VaultCrypto.randomBytes(16));
+    /* 保留原盐：服务端会拒绝「已有密码本却换盐」的写入（防重复创建覆盖旧密文）。
+       同一盐 + 新密码仍会派生全新密钥，改密不需要换盐。 */
+    var nsalt=vrow.salt;
+    if(!nsalt){ vChpwErr('密码本数据缺少盐值，无法修改，请重新创建'); return; }
     var nkeys=await vMakeKeys(np,nsalt,V_ITER);
     var nver=VaultCrypto.sealWith(nkeys,{v:V_VERIFIER},nsalt,V_ITER);
     var out=[Object.assign({},vrow,{
@@ -4185,6 +4188,7 @@ async function vChangePw(){
     vSetMode('open');
     showToast('密码已更新，全部条目已用新密钥重加密；请用新密码解锁');
   }catch(e){
+    if(e && e.code==='vault_exists'){ vChpwErr('服务端拒绝覆盖密码本，请刷新页面后重试'); return; }
     vChpwErr('更新失败：'+(e.message||'错误'));
   }finally{
     btn.disabled=false; btn.textContent=label;
