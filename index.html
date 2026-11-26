@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.4.1">
+  <meta name="app-version" content="2.4.2">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -642,6 +642,7 @@
   .gate-submit[disabled]{opacity:.7;cursor:progress;box-shadow:none}
   .gate-submit .app-icon{width:18px;height:18px}
   .gate-err{min-height:18px;margin:10px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--danger)}
+  .pw-advice{margin:7px 0 0;font-size:12px;line-height:1.5;font-weight:650;color:var(--warning)}
   .gate-foot{margin:18px 0 0;padding-top:16px;border-top:1px dashed var(--line);text-align:center;font-size:13px;color:var(--muted)}
   .gate-link{border:0;background:none;padding:2px 4px;color:var(--positive-strong);font-weight:800;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--positive) 45%,transparent)}
   .gate-link:hover{color:var(--positive)}
@@ -1398,6 +1399,7 @@
             <div class="gate-field" style="text-align:left">
               <label for="vault-pw">密码</label>
               <input type="password" id="vault-pw" autocomplete="off" placeholder="请输入密码本密码">
+              <p class="pw-advice" id="vault-pw-advice" hidden>密码较简单，建议使用大小写字母、数字和符号的组合（仅提醒，不强制）。</p>
             </div>
             <div class="gate-field" style="text-align:left;display:none" id="vault-pw2-field">
               <label for="vault-pw2">确认密码</label>
@@ -1405,7 +1407,7 @@
             </div>
             <p class="gate-err" id="vault-err" aria-live="polite"></p>
             <button class="gate-submit" id="vault-go" type="button">解锁</button>
-            <p class="gate-foot" id="vault-gate-foot">没有密码本？<button class="gate-link" id="vault-switch" type="button">创建</button><span style="padding:0 6px;color:var(--muted)">·</span><button class="gate-link" id="vault-chpw-open" type="button">修改</button></p>
+            <p class="gate-foot" id="vault-gate-foot">没有密码本？<button class="gate-link" id="vault-switch" type="button">创建</button><span style="padding:0 6px;color:var(--muted)">·</span>没用复杂密码？<button class="gate-link" id="vault-chpw-open" type="button">修改</button></p>
             <p class="vault-hint" id="vault-lock-hint">数据保存在这台机器的账号目录里，页面本身无任何外网请求。</p>
           </div>
 
@@ -1452,7 +1454,7 @@
           <div class="vault-modal-card" style="width:min(400px,100%)">
             <div class="vault-modal-head"><h3>修改密码本密码</h3><button class="vault-x" id="vault-chpw-close" type="button" aria-label="关闭"><svg class="app-icon" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button></div>
             <div class="field" style="text-align:left"><label for="vault-oldpw">原密码</label><input type="password" id="vault-oldpw" autocomplete="current-password" placeholder="请输入当前密码"></div>
-            <div class="field" style="text-align:left"><label for="vault-newpw">新密码</label><input type="password" id="vault-newpw" autocomplete="new-password" placeholder="至少 6 位"></div>
+            <div class="field" style="text-align:left"><label for="vault-newpw">新密码</label><input type="password" id="vault-newpw" autocomplete="new-password" placeholder="至少 6 位"><p class="pw-advice" id="vault-newpw-advice" hidden>密码较简单，建议使用大小写字母、数字和符号的组合（仅提醒，不强制）。</p></div>
             <div class="field" style="text-align:left"><label for="vault-newpw2">确认新密码</label><input type="password" id="vault-newpw2" autocomplete="new-password" placeholder="再输入一次新密码"></div>
             <p class="gate-err" id="vault-chpw-err" style="text-align:left" aria-live="polite"></p>
             <p class="about-note" style="margin:0 0 14px">修改后，其它设备上的登录会失效，需要用新密码重新登录；账本与密码本数据不受影响。</p>
@@ -1586,7 +1588,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.4.1</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.4.2</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-11-21</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1719,7 +1721,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.4.1';
+var APP_VERSION = '2.4.2';
 var APP_BUILD = '2026-11-21';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
@@ -3774,6 +3776,26 @@ var V_VERIFIER = 'PIGGY_VAULT_V1';
    已存在的密码本仍按它自己记录的 iter 解锁，不受影响。 */
 var V_ITER = 80000;
 
+/* 弱密码只提醒、不拦截：长度小于 10、字符种类少于 3，或命中常见弱口令 */
+function vIsWeakPw(pw){
+  var s=String(pw||'');
+  if(!s) return false;
+  if(s.length<10) return true;
+  var kinds=0;
+  if(/[a-z]/.test(s)) kinds++;
+  if(/[A-Z]/.test(s)) kinds++;
+  if(/[0-9]/.test(s)) kinds++;
+  if(/[^A-Za-z0-9]/.test(s)) kinds++;
+  if(kinds<3) return true;
+  return /^(?:123456|12345678|123456789|1234567890|password|qwerty|abc123|111111|000000|admin|iloveyou)$/i.test(s);
+}
+function vRefreshPwAdvice(){
+  var gate=document.getElementById('vault-pw'), gateTip=document.getElementById('vault-pw-advice');
+  if(gate&&gateTip) gateTip.hidden = !(V.mode==='new' && vIsWeakPw(gate.value));
+  var np=document.getElementById('vault-newpw'), npTip=document.getElementById('vault-newpw-advice');
+  if(np&&npTip) npTip.hidden = !vIsWeakPw(np.value);
+}
+
 function vB64e(bytes){ var u = new Uint8Array(bytes), s = ''; for(var i=0;i<u.length;i+=0x8000) s += String.fromCharCode.apply(null, u.subarray(i,i+0x8000)); return btoa(s); }
 function vB64d(str){ var s = atob(str), u = new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
 function vRand(n){ return crypto.getRandomValues(new Uint8Array(n)); }
@@ -3816,7 +3838,7 @@ function vSetMode(m){
     ? '创建时会用密码派生密钥（约半秒），之后每条记录都只做一次 AES 加密；忘记密码无法找回。'
     : '数据保存在这台机器的账号目录里，页面本身无任何外网请求。';
   var foot = document.getElementById('vault-gate-foot');
-  var chpwLink = '<span style="padding:0 6px;color:var(--muted)">·</span><button class="gate-link" id="vault-chpw-open" type="button">修改</button>';
+  var chpwLink = '<span style="padding:0 6px;color:var(--muted)">·</span>没用复杂密码？<button class="gate-link" id="vault-chpw-open" type="button">修改</button>';
   foot.innerHTML = (isNew
     ? '已有密码本？<button class="gate-link" id="vault-switch" type="button">登录</button>'
     : '没有密码本？<button class="gate-link" id="vault-switch" type="button">创建</button>') + chpwLink;
@@ -3829,7 +3851,7 @@ function vSetMode(m){
     }).catch(function(){ vSetMode('new'); });
   };
   document.getElementById('vault-chpw-open').onclick = function(){ vOpenChpw(); };
-  vErr('');
+  vErr(''); vRefreshPwAdvice();
 }
 
 function vGetVault(){
@@ -3903,7 +3925,7 @@ async function vGo(){
       V.pw=pw; V.entries=[]; V.revealed={};
       await vPutVault();
       vEnter();
-      showToast('密码本已创建（'+cost()+' 秒），密文已存到你的账号目录');
+      showToast('密码本已创建（'+cost()+' 秒），密文已存到你的账号目录'+(vIsWeakPw(pw)?'；密码较简单，建议使用字母、数字和符号的组合':''));
     } else {
       var data=await vGetVault();
       var rows=data.rows||[];
@@ -4076,6 +4098,7 @@ function vaultInit(){
   _vaultBound = true;
   document.getElementById('vault-go').onclick=vGo;
   document.getElementById('vault-pw').addEventListener('keydown',function(ev){ if(ev.key==='Enter') vGo(); });
+  document.getElementById('vault-pw').addEventListener('input',vRefreshPwAdvice);
   document.getElementById('vault-pw2').addEventListener('keydown',function(ev){ if(ev.key==='Enter') vGo(); });
   document.getElementById('vault-q').addEventListener('input',vRender);
   var _catSel=document.getElementById('vault-cat');
@@ -4114,8 +4137,9 @@ function vaultInit(){
   /* 修改密码的入口已移到解锁页（未解锁状态）。这里不能直接复用旧逻辑：
      未解锁时 V.keys / V.entries / V.rows 都是空的，走 vSave() 会用空 entries
      重建整本 rows，把所有条目清空。因此单独走「服务端密文 → 旧密码解密校验
-     → 新盐新密钥逐条重加密 → 直接写回」的独立流程。 */
+     → 保留原盐、用新密码派生新密钥逐条重加密 → 直接写回」的独立流程。 */
   document.getElementById('vault-chpw').onclick=vChangePw;
+  document.getElementById('vault-newpw').addEventListener('input',vRefreshPwAdvice);
   document.getElementById('vault-chpw-cancel').onclick=vCloseChpw;
   document.getElementById('vault-chpw-close').onclick=vCloseChpw;
   document.getElementById('vault-chpw-modal').addEventListener('click',function(ev){ if(ev.target.id==='vault-chpw-modal') vCloseChpw(); });
@@ -4130,13 +4154,14 @@ function vChpwErr(msg){ var e=document.getElementById('vault-chpw-err'); if(e) e
 function vOpenChpw(){
   var m=document.getElementById('vault-chpw-modal'); if(!m) return;
   ['vault-oldpw','vault-newpw','vault-newpw2'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
-  vChpwErr('');
+  vChpwErr(''); vRefreshPwAdvice();
   m.classList.add('open');
   var old=document.getElementById('vault-oldpw'); if(old) old.focus();
 }
 function vCloseChpw(){
   var m=document.getElementById('vault-chpw-modal'); if(m) m.classList.remove('open');
   vChpwErr('');
+  var npTip=document.getElementById('vault-newpw-advice'); if(npTip) npTip.hidden=true;
 }
 async function vChangePw(){
   var old=(document.getElementById('vault-oldpw')||{}).value||'';
@@ -4186,7 +4211,7 @@ async function vChangePw(){
     var pwEl=document.getElementById('vault-pw'); if(pwEl) pwEl.value='';
     vCloseChpw();
     vSetMode('open');
-    showToast('密码已更新，全部条目已用新密钥重加密；请用新密码解锁');
+    showToast('密码已更新，全部条目已用新密钥重加密；请用新密码解锁'+(vIsWeakPw(np)?'；密码较简单，建议使用字母、数字和符号的组合':''));
   }catch(e){
     if(e && e.code==='vault_exists'){ vChpwErr('服务端拒绝覆盖密码本，请刷新页面后重试'); return; }
     vChpwErr('更新失败：'+(e.message||'错误'));
