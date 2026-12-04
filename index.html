@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.5.1">
+  <meta name="app-version" content="2.6.0">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -369,6 +369,33 @@
     /* 2.5.0 发现页：存款月份排行与三情景模拟左右等高，底边对齐 */
     .grid.two.insight-pair { align-items: stretch; }
     .grid.two.insight-pair > * { align-self: stretch; }
+    /* 2.6.0 今日页：左列与右侧「现在记一笔」等高；工时页左右两列等高 */
+    .grid.dashboard.dash-pair { align-items: stretch; }
+    .grid.dashboard.dash-pair > * { align-self: stretch; }
+    .grid.dash-stack { display: flex; flex-direction: column; }
+    .grid.dash-stack > * { flex: 0 0 auto; }
+    .grid.dash-stack > .panel.soft:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .dashboard-form-card { display: flex; flex-direction: column; }
+    .dashboard-form-card > .subtle { margin-top: auto; }
+    .grid.two.hourly-pair { align-items: stretch; }
+    .grid.two.hourly-pair > * { align-self: stretch; }
+    .grid.hourly-stack { display: flex; flex-direction: column; }
+    .grid.hourly-stack > .panel { flex: 0 0 auto; }
+    .grid.hourly-stack > .panel:last-child { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .grid.hourly-stack > .panel:last-child .formula-list { flex: 1 1 auto; align-content: start; }
+    /* 2.6.0 生活页：存款 / 贷款 左右等高，还款独立成区 */
+    .grid.two.life-pair { align-items: stretch; }
+    .grid.two.life-pair > * { align-self: stretch; }
+    .life-card { display: flex; flex-direction: column; }
+    .life-card .bank-list { flex: 1 1 auto; align-content: start; }
+    .life-card > .bank-total { margin-top: auto; }
+    .repay-card .bank-total { margin-top: 0; padding-top: 0; border-top: 0; }
+    .repay-card .loan-progress { flex: 1 1 auto; }
+    /* 2.6.0 年月日改成三个下拉：原生 date/month 的年份在部分浏览器里点不动 */
+    .dp { display: grid; gap: 8px; }
+    .dp[data-dp="date"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.88fr); }
+    .dp[data-dp="month"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .dp select { width: 100%; min-width: 0; padding-right: 22px; text-overflow: ellipsis; }
     .ranking-card { display: flex; flex-direction: column; }
     .ranking-card .panel-title { margin-bottom: 12px; }
     .ranking-card .record-list { flex: 1; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
@@ -707,7 +734,6 @@
   .set-account-row:first-child{border-top:0}
   .set-account-row:hover{background:var(--positive-pale)}
 
-
   /* 首页登录：小猪背景 */
   .auth-gate{display:none;position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;background:
     radial-gradient(circle at 12% 12%, color-mix(in srgb,var(--positive-pale) 92%,transparent), transparent 46%),
@@ -844,10 +870,15 @@
   /* 2.5.1 夜间模式：飘浮金币换成同尺寸星星（元素盒子尺寸不变，只换外观） */
   html[data-theme="dark"] .decor-coin{
     border:0;border-radius:0;box-shadow:none;
-    background:linear-gradient(158deg,#fff6d8 8%,#ffd976 52%,#e9ae3f 100%);
+    background:#f3c05c;
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-    filter:drop-shadow(0 0 6px rgba(255,208,110,.45));
-    opacity:.5;
+    filter:drop-shadow(0 0 7px rgba(255,208,110,.45));
+    opacity:.62;
+  }
+  html[data-theme="dark"] .decor-coin::before{
+    content:"";position:absolute;inset:clamp(2px,9%,4px);
+    background:radial-gradient(circle at 32% 26%,#fffefe 0%,#fff8e6 48%,#ffe7b4 100%);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   }
   html[data-theme="dark"] .decor-coin::after{content:"";}
   @media(prefers-reduced-motion:reduce){.decor-coin,.decor-pig{animation:none}}
@@ -1007,10 +1038,15 @@
   }
   /* 2.5.1 夜间模式：生活页三枚金币同样换成星星，盒子尺寸不变 */
   html[data-theme="dark"] .life-coin{
-    background:linear-gradient(158deg,#fff6d8 8%,#ffd976 52%,#e9ae3f 100%);
+    background:#f3c05c;
     border:0;border-radius:0;box-shadow:none;
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-    filter:drop-shadow(0 0 6px rgba(255,208,110,.4));
+    filter:drop-shadow(0 0 7px rgba(255,208,110,.4));
+  }
+  html[data-theme="dark"] .life-coin::before{
+    content:"";position:absolute;inset:clamp(1.5px,10%,3px);
+    background:radial-gradient(circle at 32% 26%,#fffefe 0%,#fff8e6 48%,#ffe7b4 100%);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   }
   .life-coin.c1{ top:8%; left:2%; }
   .life-coin.c2{ bottom:14%; left:8%; width:28px; height:28px; font-size:13px; animation-delay:1.2s; }
@@ -1254,8 +1290,8 @@
               </svg>
             </div>
           </div>
-          <div data-page-node-id="ao9kVyMfn9l4Dbh0VUi3r2" class="grid dashboard">
-            <div data-page-node-id="3ZLD0rGsD6jXMde4FAdsy6" class="grid">
+          <div data-page-node-id="ao9kVyMfn9l4Dbh0VUi3r2" class="grid dashboard dash-pair">
+            <div data-page-node-id="3ZLD0rGsD6jXMde4FAdsy6" class="grid dash-stack">
               <div data-page-node-id="rpy9lDNG4joVUbprqF1Qk6" class="grid two">
                 <article data-page-node-id="5XspZhsx4eTYl2rzhi6muc" class="panel featured mint sticker">
                   <div data-page-node-id="pzTNPFi5uZ1r5fAVTQpEGc" class="kpi-head"><div data-page-node-id="jyxkwJhn8WA53c1V3qvkRB" class="kpi-label"><!--pnid:twJfVQorCPmaPKGs9twWei-->真实时薪</div><span data-page-node-id="BRimZe16SQfkfj9aqufyv6" class="icon-base positive"><svg data-page-node-id="lNeWeWLYYv0nkZTC7gtVUc" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="NmoaQEBmkXq0QIKNT2LhOP" href="#icon-clock"></use></svg></span></div>
@@ -1278,10 +1314,6 @@
                 <h3 data-page-node-id="vwIOAoxeImqJSXiLbjSGgI" class="panel-title"><svg data-page-node-id="8bMc6rZWdRPJLVO170y0RJ" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="xfvvxddKqxvhOMg74bos37" href="#icon-coin"></use></svg><span data-page-node-id="u0RwmUDbTy71fBvYoNoabi">每月待还</span></h3>
                 <p class="dashboard-monthly" id="dashboard-reason" style="margin:0;font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums"></p>
               </article>
-              <section data-page-node-id="eP0UQpw2vyBMT7fM7CrWhI" aria-labelledby="dashboard-recent-title" class="recent-section">
-                <div data-page-node-id="cyXOPfuXb0hbKXYSabVXU5" class="recent-heading"><h3 data-page-node-id="ym5Aeex8oaarBDzO2mLsU8" id="dashboard-recent-title"><svg data-page-node-id="8PFCZqnHFOpxOI7ovWLWHv" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="uJ6PMhUWJ3zt90oLIrYSsD" href="#icon-receipt"></use></svg><span data-page-node-id="KxvATexs8kEVzgc1aMB8lg"><!--pnid:cLlGHXZGgshSVmgVkUtRW1-->刚刚花掉的时光</span></h3><button data-page-node-id="TNQtzUYiSCwTcsZI9rn3uj" class="secondary" data-target="expenses" type="button"><!--pnid:3iy7gB4V1XTcHdqNdP1TbS-->查看全部</button></div>
-                <div data-page-node-id="bnXCIjklNKvwDfhrxj1Hmx" class="recent-grid" id="dashboard-recent-list"></div>
-              </section>
             </div>
             <aside data-page-node-id="nQnsaSvtu5J6rOGoOXAMdS" class="panel dashboard-form-card sticker">
               <h3 data-page-node-id="BCXsSnpzo8YFiXWFTsmh8j" class="panel-title"><svg data-page-node-id="hnGRA3ZtWmzWb9DgPvUKOr" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="vYjF6FoAvKjlEBHsX8dpsm" href="#icon-form"></use></svg><span data-page-node-id="BMouJ6MwOnrx3baVUBApYW"><!--pnid:xj0my6LpHyS8p2oPoxc9JX-->现在记一笔</span></h3>
@@ -1294,11 +1326,15 @@
               <p data-page-node-id="vMIYnjuKuj86fsNRgXhTo5" aria-live="polite" class="subtle" id="quick-result"></p>
             </aside>
           </div>
+          <section data-page-node-id="eP0UQpw2vyBMT7fM7CrWhI" aria-labelledby="dashboard-recent-title" class="recent-section">
+                        <div data-page-node-id="cyXOPfuXb0hbKXYSabVXU5" class="recent-heading"><h3 data-page-node-id="ym5Aeex8oaarBDzO2mLsU8" id="dashboard-recent-title"><svg data-page-node-id="8PFCZqnHFOpxOI7ovWLWHv" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="uJ6PMhUWJ3zt90oLIrYSsD" href="#icon-receipt"></use></svg><span data-page-node-id="KxvATexs8kEVzgc1aMB8lg"><!--pnid:cLlGHXZGgshSVmgVkUtRW1-->刚刚花掉的时光</span></h3><button data-page-node-id="TNQtzUYiSCwTcsZI9rn3uj" class="secondary" data-target="expenses" type="button"><!--pnid:3iy7gB4V1XTcHdqNdP1TbS-->查看全部</button></div>
+                        <div data-page-node-id="bnXCIjklNKvwDfhrxj1Hmx" class="recent-grid" id="dashboard-recent-list"></div>
+                      </section>
         </section>
 
         <section data-page-node-id="qRJlXRa3LzDqsNzYnITlBW" aria-labelledby="hourly-title" class="page-section" data-section="hourly">
           <div data-page-node-id="WjwIG7avSPWf8Uy2LDZahU" class="section-heading"><div data-page-node-id="4vggHE8Q7P6K2xgppYeMlU"><h2 data-page-node-id="lpimfBNjJPE3cZHe8Q5UOZ" id="hourly-title"><!--pnid:XFeowiYPsLOBoxzRC18mQe-->我的时薪</h2><p data-page-node-id="hB4iRKcPnof4XmuohlEr00"><!--pnid:sN34l1FCFI245MkU1gpf0L-->老板想让我以为的数字，和生活实际拿走时间后剩下的数字，都摊开来看。</p></div></div>
-          <div data-page-node-id="9X1pQugtrksmMsnpWkeIui" class="grid two">
+          <div data-page-node-id="9X1pQugtrksmMsnpWkeIui" class="grid two hourly-pair">
             <form data-page-node-id="FeLb0eppqzLOewF2AXuH6Y" class="panel form-grid two-cols" id="profile-form" novalidate>
               <h3 data-page-node-id="66iznFW21ZK6qYSu7jxkmR" class="panel-title"><svg data-page-node-id="gpoRHJtN1FQDJRh5pEv9JH" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="0yRa5vVYkSVwuNWVOEHIJj" href="#icon-clock"></use></svg><span data-page-node-id="JXXbiTYYPgo7IGRjhk78IA"><!--pnid:B5jm6CsgzUoF765GnmknzZ-->工作时间参数</span></h3>
               <div data-page-node-id="XW9U5i2MfzdHt8LBXhTIMS" class="field"><label data-page-node-id="kN1xYNZ7Rlf4XnUqWTlzPd" for="monthly-salary"><!--pnid:SyyC2qGmrK7fSYjQGP01am-->到手月薪</label><input data-page-node-id="WdcwAKz2esNFG9CUyv2Erm" id="monthly-salary" inputmode="decimal" min="0" name="monthlySalary" step="0.01" type="number"></div>
@@ -1309,7 +1345,7 @@
               <div data-page-node-id="G8X9UWSbUCOVuviOCuS7Lr" class="field"><label data-page-node-id="ClDCM0bqULG8eI33KZNr4w" for="overtime-hours"><!--pnid:jXCTYHMviB67QQ8MZWepCV-->每周额外加班小时</label><input data-page-node-id="Wrmuf07HEdh5wqNzPtXIDH" id="overtime-hours" inputmode="decimal" min="0" name="weeklyOvertimeHours" step="0.5" type="number"></div>
               <p data-page-node-id="uumkWR8Crd6mj5FMMRFk56" class="span-full form-hint office-hours-hint"><!--pnid:R2mf9QIgwPrVvjOi5mOfKJ-->在公司小时包含无法自由支配的午休，不含额外加班。输入变化会自动保存，所有数值采用年度口径。</p>
             </form>
-            <div data-page-node-id="cJa4me9BUZaDWFVIvLX5p5" class="grid">
+            <div data-page-node-id="cJa4me9BUZaDWFVIvLX5p5" class="grid hourly-stack">
               <article data-page-node-id="d76Ky3xlaug7kIqWYHhjYT" class="panel">
                 <div data-page-node-id="lC0oUaVkJCFBJ7HkE6QMrq" class="kpi-label"><!--pnid:CMza5wnFWeaxtjDNZVWz0A-->名义时薪</div><div data-page-node-id="5k7dheiWLPZvoTYymkUFY6" class="kpi-value" id="nominal-hourly"><!--pnid:4ppDs9UHPFUteQ8nOzl0Mt-->待设置</div><p data-page-node-id="5aZYHDk8HTkHvquBaVmaQA" class="subtle"><!--pnid:P6lrfsOKrMtSQECZjEt0EL-->到手月薪 ÷ 21.75 ÷ 8</p>
               </article>
@@ -1332,10 +1368,10 @@
             <form data-page-node-id="rKJOa85nAYwXQoor3JRHgz" class="panel form-grid two-cols" id="expense-form">
               <h3 data-page-node-id="lAqETjpDVIZ2y81ePjIYAb" class="panel-title"><svg data-page-node-id="JqCfGLwkGKM4tIQocMhLiD" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="AzMUY3z55YDSACXzlitPaT" href="#icon-receipt"></use></svg><span data-page-node-id="X0QQc6tQtFThWM3oq6xvhF"><!--pnid:eHkq8QEH4xb75Aw3lN31Pa-->记下一笔体验</span></h3>
               <input data-page-node-id="1ruEeXuMz7XVLYJiGJ7XwD" id="expense-editing-id" type="hidden">
-              <div data-page-node-id="XYVGZTPUjVoXPvOUHAXUnj" class="field"><label data-page-node-id="ePVigwV4gNRg1QeJereRd0" for="expense-date"><!--pnid:aBvrkhw75Lu9RFWlGesizV-->日期</label><input data-page-node-id="IfY1SnTMce28aFgCWSfbKa" id="expense-date" name="date" required type="date"></div>
+              <div data-page-node-id="XYVGZTPUjVoXPvOUHAXUnj" class="field span-full"><label data-page-node-id="ePVigwV4gNRg1QeJereRd0" for="expense-date"><!--pnid:aBvrkhw75Lu9RFWlGesizV-->日期</label><div class="dp" data-dp="date" data-target="expense-date"><select class="dp-y" aria-label="年"></select><select class="dp-m" aria-label="月"></select><select class="dp-d" aria-label="日"></select></div><input data-page-node-id="IfY1SnTMce28aFgCWSfbKa" id="expense-date" name="date" type="hidden"></div>
               <div data-page-node-id="C4M5cc6c74Bwhh3rratwVC" class="field"><label data-page-node-id="Mrb5mq4MIsG7ikowiNf8By" for="expense-amount"><!--pnid:Sf1HuQv5cDLgIbCOSCHl5M-->金额</label><input data-page-node-id="tHTy7PD1AiAbRfXE76JhTO" id="expense-amount" inputmode="decimal" min="0.01" name="amount" required step="0.01" type="number"></div>
               <div data-page-node-id="skUI8WZy7h1rLABzbVk3y4" class="field"><label data-page-node-id="cJYg3llP59NvDS0kOHi4CC" for="expense-category"><!--pnid:Zr2LaDvUNCudSaBU9C871J-->分类</label><select data-page-node-id="eTletMdmCpgf75Og06o75X" id="expense-category" name="category"></select><button class="cat-manage" id="cat-manage" type="button"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-edit"></use></svg>添加 / 编辑分类</button></div>
-              <div data-page-node-id="fQSgncasCHpbfywjqHWDpD" class="field"><label data-page-node-id="IUSVwCpbArydLK4eptFfa5" for="expense-note"><!--pnid:PiwVsxRpUJLEPl05HZmtnq-->备注</label><input data-page-node-id="uB8zDa5wduqJvbLy0ZU6H9" id="expense-note" maxlength="300" name="note" placeholder="这笔体验是什么"></div>
+              <div data-page-node-id="fQSgncasCHpbfywjqHWDpD" class="field span-full"><label data-page-node-id="IUSVwCpbArydLK4eptFfa5" for="expense-note"><!--pnid:PiwVsxRpUJLEPl05HZmtnq-->备注</label><input data-page-node-id="uB8zDa5wduqJvbLy0ZU6H9" id="expense-note" maxlength="300" name="note" placeholder="这笔体验是什么"></div>
               <div data-page-node-id="AzBev25xlHr7UZmqQUezDW" class="form-actions span-full"><button data-page-node-id="6x1EJiu1TnzXBbDDHAQnpT" class="primary" type="submit"><!--pnid:MILUHrTwtbnbqZwodiCwOj-->保存支出</button><button data-page-node-id="qMqkJkp6PHUu4oPkKIwqsq" hidden id="expense-cancel" type="button"><!--pnid:ITfNZwzFcid8da7rgsmo5l-->取消编辑</button></div>
               <p data-page-node-id="fINZfC9AzOTrpYQjTfDCcC" aria-live="polite" class="span-full subtle" id="expense-result"></p>
             </form>
@@ -1349,7 +1385,7 @@
             <form data-page-node-id="1uM81zk5Es58fApZi0eCW9" class="panel form-grid two-cols" id="monthly-form">
               <h3 data-page-node-id="FhI7i3jXhMVKSVHBVVpwGL" class="panel-title"><svg data-page-node-id="Sv91nnbSbUK7riChOZhrom" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="vU0c0EzRFFyUM4zwUc1YzY" href="#icon-calendar"></use></svg><span data-page-node-id="9Wan9oxsbLZdlnMiTikDDG"><!--pnid:jdeUWFnhhv8dBjnf3Ymmna-->填写本月账页</span></h3>
               <input data-page-node-id="lrdnfRuTBXpWM3VhzPiwJe" id="monthly-editing-month" type="hidden">
-              <div data-page-node-id="v97VtUOjIOa7Lts3Bt49mi" class="field"><label data-page-node-id="idqcXMxkSjmq8y74GwoZhU" for="summary-month"><!--pnid:veiluRsPIuW7KK3GpXd4JD-->月份</label><input data-page-node-id="sTCNLS7wRV1kNUGhxFocEb" id="summary-month" name="month" required type="month"></div>
+              <div data-page-node-id="v97VtUOjIOa7Lts3Bt49mi" class="field"><label data-page-node-id="idqcXMxkSjmq8y74GwoZhU" for="summary-month"><!--pnid:veiluRsPIuW7KK3GpXd4JD-->月份</label><div class="dp" data-dp="month" data-target="summary-month"><select class="dp-y" aria-label="年"></select><select class="dp-m" aria-label="月"></select></div><input data-page-node-id="sTCNLS7wRV1kNUGhxFocEb" id="summary-month" name="month" type="hidden"></div>
               <div data-page-node-id="wTbsMzKPYLadWlUnubnil3" class="field"><label data-page-node-id="oynl8fF5U3ahlpgDP7IKWP" for="summary-income"><!--pnid:lVY26tj2ZXm0xOwoDP96Zn-->总收入</label><input data-page-node-id="fIY2JNeE9b6S8FdvZKBvrX" id="summary-income" inputmode="decimal" min="0" name="income" required step="0.01" type="number"></div>
               <div data-page-node-id="Q3fY2w48LiWkupWaGRDGZv" class="field"><label data-page-node-id="6UvVuLB4WdOKXiS3ICdOHN" for="summary-fixed"><!--pnid:8LtJPn7E8Rco4YpB2GNUws-->固定支出</label><input data-page-node-id="anpt3gPkwRXDmmibn4cVCo" id="summary-fixed" inputmode="decimal" min="0" name="fixed" required step="0.01" type="number"></div>
               <div data-page-node-id="XHdsAbZZU00iLPKidiTBJI" class="field"><label data-page-node-id="Focr0B4shRm0g7K7iGokme" for="summary-flexible"><!--pnid:Fm6bZ9qREf7ezLpb1fgbvA-->弹性支出</label><input data-page-node-id="qATIUWBBhd3RmHQT2EZ1lV" id="summary-flexible" inputmode="decimal" min="0" name="flexible" required step="0.01" type="number"></div>
@@ -1390,9 +1426,9 @@
             <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
           </div>
 
-          <div class="grid two" style="margin-top:16px">
-            <section class="panel">
-              <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-wallet"></use></svg><span>银行账户存款</span></h3>
+          <div class="grid two life-pair" style="margin-top:16px">
+            <section class="panel life-card">
+              <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-wallet"></use></svg><span>存款</span></h3>
               <form class="bank-form" id="life-bank-form" autocomplete="off">
                 <input id="life-bank-name" maxlength="20" placeholder="账户名称，如 招商银行">
                 <input id="life-bank-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="存款金额">
@@ -1403,8 +1439,8 @@
               <div class="bank-total"><span>银行存款总数</span><b id="life-bank-total">¥0</b></div>
             </section>
 
-            <section class="panel">
-              <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg><span>贷款与还款</span></h3>
+            <section class="panel life-card">
+              <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg><span>贷款</span></h3>
               <form class="bank-form" id="life-loan-form" autocomplete="off">
                 <input id="life-loan-name" maxlength="20" placeholder="贷款名称，如 房贷">
                 <input id="life-loan-monthly" type="number" inputmode="decimal" min="0" step="0.01" placeholder="每月待还">
@@ -1417,15 +1453,19 @@
                 <div class="field span-full"><label for="life-loan-paid">已还期数</label><input id="life-loan-paid" type="number" inputmode="numeric" min="0" step="1"></div>
               </div>
               <div class="bank-list" id="life-loan-list"></div>
-              <div class="bank-total"><span>贷款笔数 / 每月待还合计</span><b><span id="life-loan-count">0</span> 笔 · <span id="life-loan-monthly-total">¥0</span></b></div>
-              <div class="loan-progress">
-                <div class="loan-progress-head"><span>整体还款进度</span><b id="life-loan-percent">0%</b></div>
-                <div class="progress-track"><div class="progress-fill" id="life-loan-bar"></div></div>
-                <dl class="formula-list" id="life-loan-formulas"></dl>
-              </div>
-              <p class="subtle" style="margin:8px 0 0">总计待还 = 每月待还 × 总期数（含利息）；剩余待还 = 每月待还 × 剩余期数。</p>
             </section>
           </div>
+
+          <section class="panel life-card repay-card" style="margin-top:16px">
+            <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-target"></use></svg><span>还款</span></h3>
+            <div class="bank-total"><span>贷款笔数 / 每月待还合计</span><b><span id="life-loan-count">0</span> 笔 · <span id="life-loan-monthly-total">¥0</span></b></div>
+            <div class="loan-progress">
+              <div class="loan-progress-head"><span>整体还款进度</span><b id="life-loan-percent">0%</b></div>
+              <div class="progress-track"><div class="progress-fill" id="life-loan-bar"></div></div>
+              <dl class="formula-list" id="life-loan-formulas"></dl>
+            </div>
+            <p class="subtle" style="margin:8px 0 0">总计待还 = 每月待还 × 总期数（含利息）；剩余待还 = 每月待还 × 剩余期数。</p>
+          </section>
         </section>
 
         <section data-page-node-id="M6DZbOBT9pHJOiug1OKJ8d" aria-labelledby="insights-title" class="page-section" data-section="insights">
@@ -1648,7 +1688,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.5.1</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.0</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1781,7 +1821,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.5.1';
+var APP_VERSION = '2.6.0';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
@@ -2320,7 +2360,6 @@ function sanitizeImport(payload) {
   };
 }
 
-
     const STORAGE_KEY = 'wb_workspace_worker_ledger_state_v1';
     /* 本地缓存按账号隔离，避免多账号在同一台设备上互相串数据 */
     function currentStorageKey() { return STORAGE_KEY + (CURRENT_USER ? '::' + CURRENT_USER : '::guest'); }
@@ -2398,6 +2437,69 @@ function sanitizeImport(payload) {
       date.setDate(1);
       date.setMonth(date.getMonth() + offset);
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    /* 2.6.0 年月日下拉：原生 date / month 输入在部分浏览器里年份点不动，换成三个下拉 */
+    function dpYears() {
+      const now = new Date().getFullYear();
+      const out = [];
+      for (let i = now - 5; i <= now + 1; i += 1) out.push(i);
+      return out;
+    }
+    function dpInit() {
+      document.querySelectorAll('.dp[data-dp]').forEach((box) => {
+        const ySel = box.querySelector('.dp-y');
+        const mSel = box.querySelector('.dp-m');
+        const dSel = box.querySelector('.dp-d');
+        ySel.innerHTML = dpYears().map((y) => `<option value="${y}">${y}</option>`).join('');
+        mSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}月</option>`).join('');
+        if (dSel) dSel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}日</option>`).join('');
+        box.addEventListener('input', () => dpWrite(box), true);
+      });
+    }
+    function dpBox(id) {
+      return document.querySelector(`.dp[data-target="${id}"]`);
+    }
+    function dpDayCount(box) {
+      const y = Number(box.querySelector('.dp-y').value);
+      const m = Number(box.querySelector('.dp-m').value);
+      return new Date(y, m, 0).getDate() || 30;
+    }
+    function dpFillDays(box, keep) {
+      const dSel = box.querySelector('.dp-d');
+      if (!dSel) return null;
+      const total = dpDayCount(box);
+      dSel.innerHTML = Array.from({ length: total }, (_, i) => `<option value="${i + 1}">${i + 1}日</option>`).join('');
+      dSel.value = String(Math.min(keep || Number(dSel.value) || 1, total));
+      return dSel;
+    }
+    function dpWrite(box) {
+      const hidden = document.getElementById(box.dataset.target);
+      if (!hidden) return;
+      const y = box.querySelector('.dp-y').value;
+      const m = String(Number(box.querySelector('.dp-m').value)).padStart(2, '0');
+      const dSel = dpFillDays(box);
+      hidden.value = dSel
+        ? `${y}-${m}-${String(Number(dSel.value)).padStart(2, '0')}`
+        : `${y}-${m}`;
+    }
+    function dpSet(id, value) {
+      const box = dpBox(id);
+      const hidden = document.getElementById(id);
+      if (!value) return;
+      const [y, m, d] = String(value).split('-');
+      if (!box) { if (hidden) hidden.value = value; return; }
+      const ySel = box.querySelector('.dp-y');
+      if (y && !ySel.querySelector(`option[value="${Number(y)}"]`)) {
+        ySel.insertAdjacentHTML('beforeend', `<option value="${Number(y)}">${Number(y)}</option>`);
+      }
+      if (y) ySel.value = String(Number(y));
+      if (m) box.querySelector('.dp-m').value = String(Number(m));
+      const dSel = box.querySelector('.dp-d');
+      if (dSel) dpFillDays(box, Number(d) || 1);
+      if (hidden) hidden.value = dSel
+        ? `${Number(y)}-${String(Number(m)).padStart(2, '0')}-${String(Number(dSel.value)).padStart(2, '0')}`
+        : `${Number(y)}-${String(Number(m)).padStart(2, '0')}`;
     }
 
     function dateOffset(days) {
@@ -3321,14 +3423,14 @@ function sanitizeImport(payload) {
 
     function resetExpenseForm() {
       $('#expense-form').reset();
-      $('#expense-date').value = localDateString();
+      dpSet('expense-date', localDateString());
       $('#expense-editing-id').value = '';
       $('#expense-cancel').hidden = true;
     }
 
     function resetMonthlyForm() {
       $('#monthly-form').reset();
-      $('#summary-month').value = monthString(0);
+      dpSet('summary-month', monthString(0));
       $('#monthly-editing-month').value = '';
       $('#monthly-cancel').hidden = true;
       updateMonthlyPreview();
@@ -3418,7 +3520,7 @@ function sanitizeImport(payload) {
       const deleteId = event.target.dataset.expenseDelete;
       if (editId) {
         const item = state.expenses.find((record) => record.id === editId); if (!item) return;
-        $('#expense-editing-id').value = item.id; $('#expense-date').value = item.date; $('#expense-amount').value = item.amount; $('#expense-category').value = item.category; $('#expense-note').value = displayExpenseNote(item); $('#expense-cancel').hidden = false;
+        $('#expense-editing-id').value = item.id; dpSet('expense-date', item.date); $('#expense-amount').value = item.amount; $('#expense-category').value = item.category; $('#expense-note').value = displayExpenseNote(item); $('#expense-cancel').hidden = false;
         $('#expense-form').scrollIntoView({ behavior: 'auto', block: 'center' });
       }
       if (deleteId && window.confirm(t('confirm.deleteExpense'))) updateState((draft) => { draft.expenses = draft.expenses.filter((record) => record.id !== deleteId); });
@@ -3446,7 +3548,7 @@ function sanitizeImport(payload) {
     $('#monthly-cancel').addEventListener('click', resetMonthlyForm);
     $('#monthly-list').addEventListener('click', (event) => {
       const editMonth = event.target.dataset.monthlyEdit; const deleteMonth = event.target.dataset.monthlyDelete;
-      if (editMonth) { const item = state.monthlySummaries.find((record) => record.month === editMonth); if (!item) return; $('#monthly-editing-month').value = item.month; $('#summary-month').value = item.month; $('#summary-income').value = item.income; $('#summary-fixed').value = item.fixed; $('#summary-flexible').value = item.flexible; $('#monthly-cancel').hidden = false; updateMonthlyPreview(); $('#monthly-form').scrollIntoView({ behavior: 'auto', block: 'center' }); }
+      if (editMonth) { const item = state.monthlySummaries.find((record) => record.month === editMonth); if (!item) return; $('#monthly-editing-month').value = item.month; dpSet('summary-month', item.month); $('#summary-income').value = item.income; $('#summary-fixed').value = item.fixed; $('#summary-flexible').value = item.flexible; $('#monthly-cancel').hidden = false; updateMonthlyPreview(); $('#monthly-form').scrollIntoView({ behavior: 'auto', block: 'center' }); }
       if (deleteMonth && window.confirm(t('confirm.deleteMonthly'))) updateState((draft) => { draft.monthlySummaries = draft.monthlySummaries.filter((record) => record.month !== deleteMonth); });
     });
     $('#scenario-form').addEventListener('input', renderScenarios);
@@ -3488,7 +3590,7 @@ function sanitizeImport(payload) {
     applyStaticI18n();
     state = loadState();
     $('#today-label').textContent = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
-    fillProfileForm(); fillLifeForm(); resetBankForm(); resetExpenseForm(); resetMonthlyForm(); renderAll();
+    dpInit(); fillProfileForm(); fillLifeForm(); resetBankForm(); resetExpenseForm(); resetMonthlyForm(); renderAll();
     /* vaultInit / initMisc / authBootstrap 统一放在脚本最后启动：
        密码本模块的 var V 在文件后段才赋初值，必须等它执行完再绑定。 */
 /* ================= 密码本模块（AES-256-CTR + HMAC-SHA256 + PBKDF2，纯 JS，密文/明文都存本机 API） ================= */
@@ -4800,7 +4902,7 @@ function enterApp(){
   accountsAdd(AUTH.user);          /* 记到本机账号列表，方便下次切换 */
   if(typeof refreshSettings === 'function') refreshSettings();
   state = loadState();
-  fillProfileForm(); fillLifeForm(); resetBankForm(); resetExpenseForm(); resetMonthlyForm(); renderAll();
+  dpInit(); fillProfileForm(); fillLifeForm(); resetBankForm(); resetExpenseForm(); resetMonthlyForm(); renderAll();
   try{ vaultResetUI(); }catch(e){}
   try{ if(typeof loadBackupConfig === 'function') loadBackupConfig(true); }catch(e){}
   pullLedgerFromServer();
