@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.0">
+  <meta name="app-version" content="2.6.1">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -376,7 +376,9 @@
     .grid.dash-stack > * { flex: 0 0 auto; }
     .grid.dash-stack > .panel.soft:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .dashboard-form-card { display: flex; flex-direction: column; }
-    .dashboard-form-card > .subtle { margin-top: auto; }
+    /* 表单撑满卡片：输入行均匀铺开，主按钮落在底部，按钮下方不再留大块空白 */
+    .dashboard-form-card > #dashboard-expense-form { flex: 1 1 auto; align-content: space-between; row-gap: 18px; }
+    .dashboard-form-card > .subtle { margin: 10px 0 0; }
     .grid.two.hourly-pair { align-items: stretch; }
     .grid.two.hourly-pair > * { align-self: stretch; }
     .grid.hourly-stack { display: flex; flex-direction: column; }
@@ -1688,7 +1690,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.0</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.1</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1821,7 +1823,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.0';
+var APP_VERSION = '2.6.1';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
