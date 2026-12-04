@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.4.2">
+  <meta name="app-version" content="2.5.0">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -155,7 +155,7 @@
     }
     .nav-button.active { color: var(--positive-strong); background: var(--positive-pale); }
     .sidebar-footer { position: relative; right: auto; bottom: auto; left: auto; flex: none; display: grid; gap: 8px; }
-    .main { width: 100%; padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
+    .main { width: 100%; padding: 18px 16px calc(100px + env(safe-area-inset-bottom)); }
     .topbar {
       display: flex;
       align-items: center;
@@ -270,13 +270,13 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0;
-      padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+      padding: 7px 2px calc(7px + env(safe-area-inset-bottom));
       overflow: hidden;
       border-top: 1px solid var(--line);
       background: color-mix(in srgb, var(--surface) 94%, transparent);
       backdrop-filter: blur(18px);
     }
-    .mobile-nav button { min-width: 0; min-height: 48px; padding: 4px 0; border-color: transparent; border-radius: 10px; background: transparent; font-size: 11px; }
+    .mobile-nav button { min-width: 0; min-height: 50px; padding: 4px 0; border-color: transparent; border-radius: 10px; background: transparent; font-size: 11px; }
     .mobile-nav button span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mobile-nav button.active { color: var(--positive-strong); background: var(--positive-pale); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -364,6 +364,25 @@
     .section-heading h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.16; }
     .grid.two, .grid.dashboard { align-items: start; }
     .grid.dashboard > *, .grid.two > * { align-self: start; }
+    /* 2.5.0 发现页：存款月份排行与三情景模拟左右等高，底边对齐 */
+    .grid.two.insight-pair { align-items: stretch; }
+    .grid.two.insight-pair > * { align-self: stretch; }
+    .ranking-card { display: flex; flex-direction: column; }
+    .ranking-card .panel-title { margin-bottom: 12px; }
+    .ranking-card .record-list { flex: 1; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+    .ranking-card .record-list.sparse, .ranking-card .record-list.is-empty { grid-auto-rows: auto; align-content: center; }
+    .ranking-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .ranking-foot b { color: var(--ink-deep); font-size: 15px; font-weight: 750; }
     .panel {
       position: relative;
       padding: 20px;
@@ -468,8 +487,8 @@
     .mobile-tools { position: relative; z-index: 2; }
     .mobile-tools button { min-height: 44px; border-color: var(--line-strong); background: var(--surface-raised); }
     .mobile-nav { border-color: var(--line-strong); background: color-mix(in srgb, var(--surface-raised) 96%, transparent); backdrop-filter: none; }
-    .mobile-nav button { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 52px; max-width: 100%; }
-    .mobile-nav .app-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+    .mobile-nav button { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 56px; max-width: 100%; }
+    .mobile-nav .app-icon { width: 20px; height: 20px; flex: 0 0 auto; }
     .toast {
       position: fixed;
       right: 22px;
@@ -498,7 +517,7 @@
     @media (max-width: 767px) {
       .hero-heading { align-items: flex-start; }
       .hero-illustration { width: 190px; }
-      .toast { right: 16px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .toast { right: 16px; bottom: calc(90px + env(safe-area-inset-bottom)); }
     }
     @media (max-width: 639px) {
       .main { padding-top: 14px; padding-right: 12px; padding-left: 12px; }
@@ -523,11 +542,11 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   @media(max-width:520px){
-    .mobile-nav{gap:0;padding:5px 1px calc(5px + env(safe-area-inset-bottom))}
-    .mobile-nav button{min-height:46px;padding:3px 0}
-    .mobile-nav button span{font-size:10.5px}
-    .mobile-nav .app-icon{width:17px;height:17px}
-    .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+    .mobile-nav{gap:0;padding:7px 1px calc(7px + env(safe-area-inset-bottom))}
+    .mobile-nav button{min-height:50px;padding:4px 0}
+    .mobile-nav button span{font-size:11px}
+    .mobile-nav .app-icon{width:19px;height:19px}
+    .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   }
   .vault-primary,.vault-ghost,.vault-danger{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:var(--control-radius);padding:10px 15px;font-weight:800;font-size:14px;min-height:44px;cursor:pointer;border:1.5px solid transparent;transition:.15s;white-space:nowrap}
   .vault-primary{background:var(--positive);color:#fff;box-shadow:0 4px 12px rgba(22,133,111,.2)}
@@ -1375,8 +1394,8 @@
             <article data-page-node-id="vl0KSRcqAELn5ghMPLndeO" class="panel"><div data-page-node-id="vkxXObFEo6KB9X3p7y1zXj" class="kpi-label"><!--pnid:Lyi6KPvfcAiJlT0YmOCuJG-->其中通勤与加班</div><div data-page-node-id="bGKRESWWqKCuXldbOgHdLd" class="kpi-value" id="commute-insight"><!--pnid:lwNTtIDrnCgI4Pjo4vrCsL-->0 + 0 小时</div><p data-page-node-id="NFDeaQjKSSrm8JzJ0IFJQq" class="subtle"><!--pnid:OW6j1pQyamaO2Cd1PlQ0KH-->通勤按双程计算，加班按每周小时折算月均。</p></article>
             <article data-page-node-id="lEJMTPfyGNmzLodTkXyRTG" class="panel"><div data-page-node-id="iaPbDZJlCG4S6ewNWZUM15" class="kpi-label"><!--pnid:dXP5hFQpZE8V3jAtZwVf9S-->本月支出折算</div><div data-page-node-id="dzGMPH1w3VnQy3jYhK1zcD" class="kpi-value" id="expense-days-insight"><!--pnid:yM8F8qMv3hU8eidOiYp0IN-->待设置</div><p data-page-node-id="Z3YRlsnCyUKobxS68SxcC7" class="subtle"><!--pnid:PCqXrivxLOY9nUFd5Nf2vo-->按每天 8 小时折算成工作日。</p></article>
           </div>
-          <div data-page-node-id="JmgUIvcKarSIUcLhIfoQMM" class="grid two" style="margin-top:16px">
-            <article data-page-node-id="Kzjk6A3O9H0VxIlBUjub2T" class="panel"><h3 data-page-node-id="QTLimiGpHhPclQ8ggvNMSx"><!--pnid:2r4Iourz5kBiLSqjiVpKHV-->存款月份排行</h3><div data-page-node-id="9KJCMd8lxLqEWknhqNyutQ" class="record-list" id="savings-ranking"></div></article>
+          <div data-page-node-id="JmgUIvcKarSIUcLhIfoQMM" class="grid two insight-pair" style="margin-top:16px">
+            <article data-page-node-id="Kzjk6A3O9H0VxIlBUjub2T" class="panel ranking-card"><h3 data-page-node-id="QTLimiGpHhPclQ8ggvNMSx" class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-coin"></use></svg><span id="savings-ranking-title"><!--pnid:2r4Iourz5kBiLSqjiVpKHV-->存款月份排行</span></h3><div data-page-node-id="9KJCMd8lxLqEWknhqNyutQ" class="record-list" id="savings-ranking"></div><div class="ranking-foot" id="savings-ranking-foot" hidden><span id="savings-ranking-count"></span><b id="savings-ranking-avg"></b></div></article>
             <form data-page-node-id="FEwml6dCAMwZIkYEdA7iR6" class="panel form-grid" id="scenario-form">
               <h3 data-page-node-id="e2OxHbTmNTVcGnIWZFu8W1" class="panel-title"><svg data-page-node-id="ToRE3iqxnYwVH4vDPTbysw" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="WVtdDoqgggWDPH9Lr2Mgkf" href="#icon-spark"></use></svg><span data-page-node-id="nkIwscttucbFJSyhHD8FHD"><!--pnid:Y1xdek0AF8Cpin6wt2Z6na-->三情景模拟</span></h3>
               <div data-page-node-id="tE8xoeGsMMakPDgrcxss6N" class="field"><label data-page-node-id="FJaMZtRXWUe1dvD7jx333y" for="commute-slider"><!--pnid:zNROYO6UvQDdqq0hAwM87e-->通勤减少比例</label><div data-page-node-id="tdCDM5T1EcomceGQdxGwql" class="range-row"><input data-page-node-id="26pxy61yLH8hZSMkkaYaex" id="commute-slider" max="100" min="0" name="commuteReductionPercent" step="5" type="range" value="50"><output data-page-node-id="ZcQt2vqLxRGKpN7yGH3ILq" id="commute-output"><!--pnid:MtnBv1bKjHC24m8o24y5Qj-->50%</output></div></div>
@@ -1588,8 +1607,8 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.4.2</span></div>
-              <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-11-21</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.5.0</span></div>
+              <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
             </div>
@@ -1721,8 +1740,8 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.4.2';
-var APP_BUILD = '2026-11-21';
+var APP_VERSION = '2.5.0';
+var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
 var _pushTimer = null;
@@ -1829,7 +1848,7 @@ const I18N = {
     'expenses.setHourly': '先设时薪', 'expenses.empty': '还没有支出记录。第一笔通常只要 10 秒。', 'expenses.metaPending': '完成时薪设置后换算工时', 'expenses.currentOnly': '已记在当前页面，但云端保存失败，刷新后可能丢失。', 'expenses.savedEquivalent': '这笔 {amount} 相当于 {time} 的真实工作时间。', 'expenses.savedPending': '已保存。完成时薪设置后，这里会显示等价工时。', 'toast.saveFailed': '保存失败，请稍后重试。', 'toast.quickSaved': '记好啦，这笔时间已收进账本。', 'toast.expenseSaved': '支出已保存。',
     'monthly.averageNote': '采用 {months} 共 {count} 个完整月，亏损月同样计入。', 'monthly.averageEmpty': '至少填写一个已结束月份，中间缺失月份不会补 0。', 'monthly.empty': '还没有月度总结。月底来一次三项录入即可。', 'monthly.meta': '收入 {income} · 固定 {fixed} · 弹性 {flexible}',
     'freedom.noTarget': '先设置目标金额，再看离自由还有多远。', 'freedom.excess': '已超出目标 {amount}', 'freedom.averageSpeed': '最近完整月平均速度', 'freedom.remainingMonths': '预计剩余月数', 'freedom.estimatedDate': '预计达成日', 'freedom.requiredSavings': '期限所需月存款', 'freedom.achieved': '本月已达成', 'freedom.speedInvalid': '速度不大于 0，暂不预测', 'freedom.waitPositive': '待平均存款转正后计算', 'freedom.targetPast': '目标月份已过，请更新目标', 'freedom.setTargetDate': '请设置目标月份', 'freedom.safetyReached': '{months} 已点亮', 'freedom.safetyLevel': '{months}', 'freedom.safetyNote': '已经守住 {months} 个月基本生活，做选择时更有底气。', 'freedom.safetyPrompt': '先向 3 个月安全垫靠近。', 'freedom.chartEmpty': '补充月度总结后显示估算曲线',
-    'insights.unpaidDetail': '通勤 {commute} + 额外加班 {overtime}。', 'insights.commuteValue': '{commute} + {overtime}', 'insights.rankingEmpty': '补充月度总结后查看排行。',
+    'insights.unpaidDetail': '通勤 {commute} + 额外加班 {overtime}。', 'insights.commuteValue': '{commute} + {overtime}', 'insights.rankingEmpty': '补充月度总结后查看排行。', 'insights.rankingCount': '共 {count} 个月', 'insights.rankingAvg': '平均每月 {amount}',
     'scenario.commute': '通勤减少', 'scenario.overtime': '少加班', 'scenario.salary': '涨薪', 'scenario.commuteDesc': '现金不会自动增加。自由等价采用省下时间能变现或替代支出的假设。', 'scenario.overtimeDesc': '最多减到每周加班为 0。现金不会自动增加。', 'scenario.salaryDesc': '工作成本和投入时间不变，按全年收入增量折算到每月。', 'scenario.cashFastest': '现金确定性最快', 'scenario.freedomFastest': '自由等价最快', 'scenario.cashGain': '每月现金增益', 'scenario.timeSaved': '每月省下时间', 'scenario.freedomGain': '自由等价增益', 'scenario.targetMonths': '预计目标月数', 'scenario.noCash': '暂无直接现金方案', 'scenario.noPredictable': '暂无可预测方案', 'scenario.conclusion': '现金确定性最快：{cash}。自由等价最快：{freedom}。后者包含时间能变现或替代支出的假设，不代表现金已经到账。',
     'sample.expense1': '午餐加一杯咖啡', 'sample.expense2': '下班晚了打车接驳', 'sample.expense3': '一本想读很久的书', 'sample.reason': '攒出半年缓冲期，给下一次选择留出底气',
     'unit.hourRate': '{amount}/时', 'unit.hours': '{value} 小时', 'unit.minutes': '{value} 分钟', 'unit.months': '{value} 个月', 'unit.workdays': '{value} 个工作日',
@@ -1863,7 +1882,7 @@ const I18N = {
     'expenses.setHourly': 'Set Hourly Rate', 'expenses.empty': 'No expenses yet. The first one usually takes only 10 seconds.', 'expenses.metaPending': 'Set your hourly rate to convert this expense', 'expenses.currentOnly': 'Recorded on this page, but cloud saving failed. It may be lost after refresh.', 'expenses.savedEquivalent': '{amount} equals {time} of real work time.', 'expenses.savedPending': 'Saved. Set up your hourly rate to see equivalent work time here.', 'toast.saveFailed': 'Save failed. Please try again later.', 'toast.quickSaved': 'Recorded. This time is now in your ledger.', 'toast.expenseSaved': 'Expense saved.',
     'monthly.averageNote': 'Based on {count} complete months ({months}), including months with losses.', 'monthly.averageEmpty': 'Add at least one completed month. Missing months are not filled with zero.', 'monthly.empty': 'No monthly reviews yet. Add income and two expense totals at month-end.', 'monthly.meta': 'Income {income} · Fixed {fixed} · Flexible {flexible}',
     'freedom.noTarget': 'Set a target amount to see how far freedom is.', 'freedom.excess': '{amount} above target', 'freedom.averageSpeed': 'Recent Complete-Month Average', 'freedom.remainingMonths': 'Estimated Months Remaining', 'freedom.estimatedDate': 'Estimated Completion Date', 'freedom.requiredSavings': 'Monthly Savings Needed by Deadline', 'freedom.achieved': 'Achieved This Month', 'freedom.speedInvalid': 'Savings speed is not positive, so no forecast is available.', 'freedom.waitPositive': 'Calculated after average savings turn positive', 'freedom.targetPast': 'The target month has passed. Update the target.', 'freedom.setTargetDate': 'Set a target month', 'freedom.safetyReached': '{months} reached', 'freedom.safetyLevel': '{months}', 'freedom.safetyNote': 'You have covered {months} of basic living costs, giving you more room to choose.', 'freedom.safetyPrompt': 'Build toward a 3-month safety buffer first.', 'freedom.chartEmpty': 'Add monthly reviews to display the estimated curve',
-    'insights.unpaidDetail': 'Commute {commute} + extra overtime {overtime}.', 'insights.commuteValue': '{commute} + {overtime}', 'insights.rankingEmpty': 'Add monthly reviews to see the ranking.',
+    'insights.unpaidDetail': 'Commute {commute} + extra overtime {overtime}.', 'insights.commuteValue': '{commute} + {overtime}', 'insights.rankingEmpty': 'Add monthly reviews to see the ranking.', 'insights.rankingCount': '{count} months', 'insights.rankingAvg': 'Avg {amount}',
     'scenario.commute': 'Reduce Commute', 'scenario.overtime': 'Reduce Overtime', 'scenario.salary': 'Increase Salary', 'scenario.commuteDesc': 'Cash does not increase automatically. The freedom equivalent assumes saved time can generate income or replace spending.', 'scenario.overtimeDesc': 'Reduction stops at zero weekly overtime. Cash does not increase automatically.', 'scenario.salaryDesc': 'Work costs and time stay unchanged; annual additional income is converted to a monthly amount.', 'scenario.cashFastest': 'Fastest Certain Cash', 'scenario.freedomFastest': 'Fastest Freedom Equivalent', 'scenario.cashGain': 'Monthly Cash Gain', 'scenario.timeSaved': 'Monthly Time Saved', 'scenario.freedomGain': 'Freedom-Equivalent Gain', 'scenario.targetMonths': 'Estimated Months to Target', 'scenario.noCash': 'No Direct-Cash Option', 'scenario.noPredictable': 'No Predictable Option', 'scenario.conclusion': 'Fastest certain cash: {cash}. Fastest freedom equivalent: {freedom}. The latter assumes time can generate income or replace spending; it does not mean cash has already arrived.',
     'sample.expense1': 'Lunch and a cup of coffee', 'sample.expense2': 'Late-night taxi connection after work', 'sample.expense3': 'A book I had wanted to read for a long time', 'sample.reason': 'Build a six-month buffer and create room for my next choice',
     'unit.hourRate': '{amount}/hr', 'unit.hours': '{value} {unit}', 'unit.minutes': '{value} {unit}', 'unit.months': '{value} {unit}', 'unit.workdays': '{value} {unit}',
@@ -2312,7 +2331,7 @@ function sanitizeImport(payload) {
       $('#unpaid-insight-note').textContent = t('insights.unpaidHint');
       $('#commute-insight').previousElementSibling.textContent = t('insights.commuteOvertime');
       $('#expense-days-insight').previousElementSibling.textContent = t('insights.expenseDays');
-      $('#savings-ranking').previousElementSibling.textContent = t('insights.ranking');
+      $('#savings-ranking-title').textContent = t('insights.ranking');
       $('#scenario-conclusion').previousElementSibling.textContent = t('insights.conclusion');
       $('#quick-note').placeholder = t('placeholder.quickNote');
       $('#expense-note').placeholder = t('placeholder.expenseNote');
@@ -3146,12 +3165,22 @@ function sanitizeImport(payload) {
       $('#expense-days-insight').textContent = hourly.realHourly ? workdaysCount(monthTotal / hourly.realHourly / 8) : t('expenses.setHourly');
       const ranking = $('#savings-ranking'); ranking.replaceChildren();
       const ranked = state.monthlySummaries.map((item) => ({ month: item.month, balance: calculateMonthlyBalance(item) })).sort((a, b) => b.balance - a.balance);
+      ranking.classList.toggle('is-empty', !ranked.length);
+      ranking.classList.toggle('sparse', ranked.length > 0 && ranked.length <= 2);
       if (!ranked.length) ranking.append(emptyState(t('insights.rankingEmpty')));
       ranked.forEach((item, index) => {
         const card = el('div', 'record-card');
         card.append(el('div', 'record-title', `${localizedNumber(index + 1, 0)}. ${formatMonth(item.month)}${index === 0 ? ` ${t('common.bestMonth')}` : ''}`), el('div', `record-amount ${item.balance >= 0 ? 'positive' : 'expense-color'}`, money(item.balance)));
         ranking.append(card);
       });
+      // 底部汇总与右侧卡片底边对齐：给出「共几个月 / 平均每月」可读信息
+      const foot = $('#savings-ranking-foot');
+      foot.hidden = !ranked.length;
+      if (ranked.length) {
+        const average = ranked.reduce((sum, item) => sum + item.balance, 0) / ranked.length;
+        $('#savings-ranking-count').textContent = t('insights.rankingCount', { count: localizedNumber(ranked.length, 0) });
+        $('#savings-ranking-avg').textContent = t('insights.rankingAvg', { amount: money(average) });
+      }
       renderScenarios();
     }
 
