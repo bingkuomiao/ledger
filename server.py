@@ -25,7 +25,7 @@ from datetime import datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse
 
-APP_VERSION = "2.6.6"
+APP_VERSION = "2.6.7"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # DATA_DIR 可由环境变量覆盖（飞牛应用挂持久化目录时使用）；本地直接运行则写同级 data/
@@ -322,7 +322,8 @@ def run_backup(username, cfg=None):
     try:
         if not os.path.isabs(target):
             raise ValueError("备份目录需要填绝对路径")
-        root = os.path.join(target, "打工人小账本", username)
+        safe_name = "".join(ch for ch in str(username) if ch not in "\\/:*?\"<>|").strip(".") or "account"
+        root = os.path.join(target, "打工人小账本", safe_name)
         os.makedirs(root, exist_ok=True)
         day = datetime.now().strftime("%Y-%m-%d")
         folder = os.path.join(root, day)
@@ -393,10 +394,18 @@ def new_session(username):
 
 
 def save_sessions():
-    """会话落盘：服务重启（升级应用）后手机不用重新登录。"""
+    """会话落盘：服务重启（升级应用）后手机不用重新登录。
+
+    顺带清掉过期令牌（此前只在被访问时才删，长期运行会越攒越多），
+    并用写锁串行化落盘，避免多线程同时写同一个 .tmp 文件。
+    """
     try:
-        data = {tok: info for tok, info in _sessions.items() if info["expires"] > time.time()}
-        atomic_write_json(SESSIONS_FILE, data)
+        now = time.time()
+        with _write_lock:
+            for tok in [t for t, info in list(_sessions.items()) if info.get("expires", 0) <= now]:
+                _sessions.pop(tok, None)
+            data = {tok: info for tok, info in list(_sessions.items()) if info.get("expires", 0) > now}
+            atomic_write_json(SESSIONS_FILE, data)
     except Exception:
         pass
 
@@ -529,6 +538,22 @@ class Handler(SimpleHTTPRequestHandler):
             return self._send_static(*STATIC_FILES[path])
 
         return self._send_json(404, {"error": "not found"})
+
+    def do_HEAD(self):
+        """HEAD 只对首页与图标白名单返回头，其余一律 405：
+        SimpleHTTPRequestHandler 默认的 do_HEAD 会按目录真实文件回头，
+        相当于把包内文件名（server.py 等）暴露出去。"""
+        path = urlparse(self.path).path
+        if path in ("/", "/index.html") or path in STATIC_FILES:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8" if path in ("/", "/index.html") else STATIC_FILES[path][1])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(405)
+        self.send_header("Allow", "GET, POST")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def _send_static(self, name, ctype):
         target = os.path.join(BASE_DIR, name)

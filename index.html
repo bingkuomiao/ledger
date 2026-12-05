@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.6">
+  <meta name="app-version" content="2.6.7">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -568,7 +568,7 @@
     @media (min-width: 1180px) {
       .grid.dashboard { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.72fr); }
       .dashboard-form-card { position: sticky; top: 24px; }
-      /*/* 2.6.2 今日页左列三段收紧：高度刚好接住右侧表单的自然高度，底边齐平 */
+      /* 2.6.2 今日页左列三段收紧：高度刚好接住右侧表单的自然高度，底边齐平 */
       .grid.dash-stack { gap: 6px; }
       .grid.dash-stack > * { flex: 1 1 auto; }
       .grid.dash-stack > .panel,
@@ -580,7 +580,7 @@
       .grid.dash-stack .icon-base { width: 32px; height: 32px; min-width: 32px; }
     }
     @media (min-width: 1400px) {
-      /*/* 2.6.2 「刚刚花掉的时光」每行三列（窄一些的桌面仍保持两列，避免日期折行） */
+      /* 2.6.2 「刚刚花掉的时光」每行三列（窄一些的桌面仍保持两列，避免日期折行） */
       .recent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 767px) {
@@ -1495,8 +1495,8 @@
             <section class="panel life-card">
               <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-wallet"></use></svg><span>存款</span></h3>
               <form class="bank-form" id="life-bank-form" autocomplete="off">
-                <input id="life-bank-name" maxlength="20" placeholder="账户名称，如 招商银行">
-                <input id="life-bank-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="存款金额">
+                <input id="life-bank-name" aria-label="账户名称" maxlength="20" placeholder="账户名称，如 招商银行">
+                <input id="life-bank-amount" aria-label="存款金额" type="number" inputmode="decimal" min="0" step="0.01" placeholder="存款金额">
                 <button class="primary" id="life-bank-submit" type="submit">添加</button>
                 <button class="vault-ghost" id="life-bank-cancel" type="button" hidden>取消</button>
               </form>
@@ -1507,8 +1507,8 @@
             <section class="panel life-card">
               <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg><span>贷款</span></h3>
               <form class="bank-form" id="life-loan-form" autocomplete="off">
-                <input id="life-loan-name" maxlength="20" placeholder="贷款名称，如 房贷">
-                <input id="life-loan-monthly" type="number" inputmode="decimal" min="0" step="0.01" placeholder="每月待还">
+                <input id="life-loan-name" aria-label="贷款名称" maxlength="20" placeholder="贷款名称，如 房贷">
+                <input id="life-loan-monthly" aria-label="每月待还" type="number" inputmode="decimal" min="0" step="0.01" placeholder="每月待还">
                 <button class="primary" id="life-loan-submit" type="submit">添加</button>
                 <button class="vault-ghost" id="life-loan-cancel" type="button" hidden>取消</button>
               </form>
@@ -1585,7 +1585,7 @@
           <!-- 已解锁：内容 -->
           <div id="vault-body" style="display:none">
               <div class="vault-tools">
-              <div class="vault-search"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="vault-q" placeholder="搜索应用、账号、备注…"></div>
+              <div class="vault-search"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="vault-q" aria-label="搜索密码" placeholder="搜索应用、账号、备注…"></div>
               <select class="vault-cat-select" id="vault-cat" aria-label="按分类筛选"><option value="">全部分类</option></select>
               <button class="vault-primary" id="vault-add" type="button"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-plus"></use></svg>新增</button>
               <button class="vault-ghost" id="vault-lockbtn" type="button"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-lock"></use></svg>锁定</button>
@@ -1607,13 +1607,13 @@
         <!-- 密码本编辑弹窗 -->
         <div class="vault-modal" id="vault-edit-modal">
           <div class="vault-modal-card">
-            <div class="vault-modal-head"><h3 id="vault-edit-title">新增密码</h3><button class="vault-x" id="vault-edit-close" type="button"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button></div>
+            <div class="vault-modal-head"><h3 id="vault-edit-title">新增密码</h3><button class="vault-x" id="vault-edit-close" type="button" aria-label="关闭"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button></div>
             <div class="vault-grid2">
-              <div class="field"><label>应用 / 网站名称 *</label><input id="vault-f-app" placeholder="例如：邮箱、GitHub"></div>
-              <div class="field"><label>账号 / 邮箱</label><input id="vault-f-acc" placeholder="登录账号"></div>
-              <div class="field"><label>密码 *</label><input type="text" id="vault-f-pwd" placeholder="密码正文"></div>
-              <div class="field"><label>分类</label><div class="field-combo"><input id="vault-f-cat" list="vault-cat-list" placeholder="选择或输入分类"><select class="field-combo-pick" id="vault-f-cat-pick" aria-label="选择分类"><option value="">选择</option></select></div><datalist id="vault-cat-list"></datalist></div>
-              <div class="field" style="grid-column:1/-1"><label>网址</label><input id="vault-f-url" placeholder="https://…"></div>
+              <div class="field"><label>应用 / 网站名称 *</label><input id="vault-f-app" aria-label="应用或网站名称" placeholder="例如：邮箱、GitHub"></div>
+              <div class="field"><label>账号 / 邮箱</label><input id="vault-f-acc" aria-label="账号" placeholder="登录账号"></div>
+              <div class="field"><label>密码 *</label><input type="text" id="vault-f-pwd" aria-label="密码" placeholder="密码正文"></div>
+              <div class="field"><label>分类</label><div class="field-combo"><input id="vault-f-cat" aria-label="分类" list="vault-cat-list" placeholder="选择或输入分类"><select class="field-combo-pick" id="vault-f-cat-pick" aria-label="选择分类"><option value="">选择</option></select></div><datalist id="vault-cat-list"></datalist></div>
+              <div class="field" style="grid-column:1/-1"><label>网址</label><input id="vault-f-url" aria-label="网址" placeholder="https://…"></div>
               <div class="field" style="grid-column:1/-1"><label>备注</label><textarea id="vault-f-note" placeholder="密保问题、提示等"></textarea></div>
             </div>
             <div class="vault-actions"><button class="vault-ghost" id="vault-edit-cancel" type="button">取消</button><button class="vault-primary" id="vault-edit-save" type="button">保存</button></div>
@@ -1744,7 +1744,7 @@
               </div>
               <div class="set-row set-row-stack">
                 <span class="set-row-label"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"></use></svg><span>备份目录</span></span>
-                <input class="set-input" id="backup-dir" spellcheck="false" autocomplete="off" placeholder="留空使用默认目录">
+                <input class="set-input" id="backup-dir" aria-label="备份目录" spellcheck="false" autocomplete="off" placeholder="留空使用默认目录">
               </div>
               <div class="set-row set-row-stack">
                 <span class="set-row-label"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield"></use></svg><span>当前状态</span></span>
@@ -1759,14 +1759,14 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.6</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.7</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
             </div>
             <p class="about-note">打工人小账本 · 局域网离线版。数据只在本机局域网服务里保存，页面不发起任何外网请求。换机迁移：导出 CSV → 在新环境的同账号下导入。</p>
 
-            <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+            <input type="file" id="csv-file" aria-label="选择 CSV 文件" accept=".csv,text/csv" hidden>
           </div>
         </div>
 
@@ -1823,7 +1823,7 @@
             <div class="vault-modal-head"><h3>管理分类</h3><button class="vault-x" id="category-close-x" type="button" aria-label="关闭"><svg class="app-icon" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button></div>
             <p class="about-note" style="margin:0 0 12px">改名字会同步更新已有记录；删除后相关记录会归到「其他」。「其他」为保留分类。</p>
             <div class="category-manage-list" id="category-list"></div>
-            <div class="cat-add-row"><input id="category-new" maxlength="12" placeholder="新分类名称，如 医疗"><button class="vault-primary" id="category-add" type="button">添加</button></div>
+            <div class="cat-add-row"><input id="category-new" aria-label="新分类名称" maxlength="12" placeholder="新分类名称，如 医疗"><button class="vault-primary" id="category-add" type="button">添加</button></div>
             <p class="verr" id="category-err"></p>
             <div class="vault-actions"><button class="vault-ghost" id="category-close" type="button">完成</button></div>
           </div>
@@ -1892,7 +1892,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.6';
+var APP_VERSION = '2.6.7';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
@@ -2013,9 +2013,9 @@ const I18N = {
   en: {
     'app.name': 'Worker Ledger', 'app.tagline': 'Make every yuan and hour count', 'app.documentTitle': '{page} | Worker Ledger',
     'aria.mainNav': 'Main navigation', 'aria.mobileTools': 'Mobile data tools', 'aria.mobileNav': 'Mobile main navigation', 'aria.hero': 'A piggy bank holding a coin and a sprout', 'aria.chart': 'Estimated freedom fund growth and target line',
-    'nav.dashboard': 'Today', 'nav.hourly': 'Rate', 'nav.expenses': 'Expense', 'nav.monthly': 'Monthly', 'nav.life': 'Life', 'nav.freedom': 'Freedom Fund', 'nav.insights': 'Insights',
-    'nav.mobile.dashboard': 'Today', 'nav.mobile.hourly': 'Rate', 'nav.mobile.expenses': 'Expense', 'nav.mobile.monthly': 'Monthly', 'nav.mobile.life': 'Life', 'nav.mobile.freedom': 'Freedom', 'nav.mobile.insights': 'Insights',
-    'page.dashboard': 'Today Dashboard', 'page.hourly': 'Value of Work', 'page.expenses': 'Today’s Spending', 'page.monthly': 'How This Month Went', 'page.life': 'Life', 'page.freedom': 'Freedom Plan', 'page.insights': 'Today’s Insights',
+    'nav.dashboard': 'Today', 'nav.hourly': 'Rate', 'nav.expenses': 'Expense', 'nav.monthly': 'Monthly', 'nav.life': 'Life', 'nav.freedom': 'Freedom Fund', 'nav.insights': 'Insights', 'nav.vault': 'Vault',
+    'nav.mobile.dashboard': 'Today', 'nav.mobile.hourly': 'Rate', 'nav.mobile.expenses': 'Expense', 'nav.mobile.monthly': 'Monthly', 'nav.mobile.life': 'Life', 'nav.mobile.freedom': 'Freedom', 'nav.mobile.insights': 'Insights', 'nav.mobile.vault': 'Vault',
+    'page.dashboard': 'Today Dashboard', 'page.hourly': 'Value of Work', 'page.expenses': 'Today’s Spending', 'page.monthly': 'How This Month Went', 'page.life': 'Life', 'page.freedom': 'Freedom Plan', 'page.insights': 'Today’s Insights', 'page.vault': 'My Passwords',
     'action.exportJson': 'Export JSON', 'action.importJson': 'Import JSON', 'action.clearSamples': 'Clear Samples', 'action.export': 'Export', 'action.import': 'Import', 'action.clearShort': 'Clear Samples',
     'action.viewAll': 'View All', 'action.saveQuick': 'Save & Convert to Work Time', 'action.saveExpense': 'Save Expense', 'action.cancelEdit': 'Cancel Editing', 'action.saveMonthly': 'Save Monthly Review', 'action.edit': 'Edit', 'action.delete': 'Delete', 'action.loadMore': 'Show {count} More',
     'theme.toDark': 'Switch to Dark', 'theme.toLight': 'Switch to Light',
@@ -2448,7 +2448,7 @@ function sanitizeImport(payload) {
     function applyStaticI18n() {
       const textMap = [
         ['.brand h1', 'app.name'], ['.brand p', 'app.tagline'],
-        ['#desktop-nav [data-target="dashboard"] span', 'nav.dashboard'], ['#desktop-nav [data-target="hourly"] span', 'nav.hourly'], ['#desktop-nav [data-target="expenses"] span', 'nav.expenses'], ['#desktop-nav [data-target="monthly"] span', 'nav.monthly'], ['#desktop-nav [data-target="freedom"] span', 'nav.freedom'], ['#desktop-nav [data-target="insights"] span', 'nav.insights'],
+        ['#desktop-nav [data-target="dashboard"] span', 'nav.dashboard'], ['#desktop-nav [data-target="hourly"] span', 'nav.hourly'], ['#desktop-nav [data-target="expenses"] span', 'nav.expenses'], ['#desktop-nav [data-target="monthly"] span', 'nav.monthly'], ['#desktop-nav [data-target="life"] span', 'nav.life'], ['#desktop-nav [data-target="freedom"] span', 'nav.freedom'], ['#desktop-nav [data-target="insights"] span', 'nav.insights'], ['#desktop-nav [data-target="vault"] span', 'nav.vault'],
         ['#dashboard-title', 'dashboard.title'], ['[data-section="dashboard"] .hero-copy p', 'dashboard.subtitle'], ['[data-section="dashboard"] .grid.two article:first-child .kpi-label', 'dashboard.realHourly'], ['[data-section="dashboard"] .grid.two article:last-child .kpi-label', 'dashboard.monthExpense'], ['[data-section="dashboard"] article.sun .kpi-label', 'dashboard.freedomProgress'], ['[data-section="dashboard"] article.soft .panel-title span', 'dashboard.declaration'], ['#dashboard-recent-title span', 'dashboard.recent'], ['#dashboard-recent-title + button', 'action.viewAll'], ['.dashboard-form-card .panel-title span', 'dashboard.quickEntry'],
         ['label[for="quick-amount"]', 'field.amount'], ['label[for="quick-category"]', 'field.category'], ['label[for="quick-note"]', 'field.quickNote'], ['#dashboard-expense-form button[type="submit"]', 'action.saveQuick'],
         ['#hourly-title', 'hourly.title'], ['[data-section="hourly"] .section-heading p', 'hourly.subtitle'], ['#profile-form .panel-title span', 'hourly.parameters'], ['label[for="monthly-salary"]', 'field.monthlySalary'], ['label[for="pay-months"]', 'field.payMonths'], ['label[for="work-cost"]', 'field.monthlyWorkCost'], ['label[for="office-hours"]', 'field.dailyOfficeHours'], ['label[for="commute-minutes"]', 'field.commuteMinutes'], ['label[for="overtime-hours"]', 'field.overtimeHours'], ['.office-hours-hint', 'hourly.hint'], ['#nominal-hourly + .subtle', 'hourly.nominalFormula'], ['#nominal-hourly ~ .kpi-label', 'hourly.nominal'], ['#real-hourly ~ .kpi-label', 'hourly.real'], ['#hourly-formulas', 'hourly.calculation'],
@@ -2456,7 +2456,7 @@ function sanitizeImport(payload) {
         ['#monthly-title', 'monthly.title'], ['[data-section="monthly"] .section-heading p', 'monthly.subtitle'], ['#monthly-form .panel-title span', 'monthly.entry'], ['label[for="summary-month"]', 'field.month'], ['label[for="summary-income"]', 'field.income'], ['label[for="summary-fixed"]', 'field.fixed'], ['label[for="summary-flexible"]', 'field.flexible'], ['#summary-preview', 'monthly.autoBalance'], ['#monthly-form button[type="submit"]', 'action.saveMonthly'], ['#monthly-cancel', 'action.cancelEdit'], ['#average-savings', 'monthly.average'], ['#monthly-list', 'monthly.records'],
         ['#freedom-title', 'freedom.title'], ['[data-section="freedom"] .section-heading p', 'freedom.subtitle'], ['#freedom-form .panel-title span', 'freedom.settings'], ['label[for="target-amount"]', 'field.targetAmount'], ['label[for="target-date"]', 'field.targetDate'], ['label[for="current-saved"]', 'field.currentSaved'], ['label[for="basic-cost"]', 'field.basicCost'], ['label[for="start-month"]', 'field.startMonth'], ['label[for="freedom-reason"]', 'field.freedomReason'], ['#freedom-form > .subtle', 'freedom.hint'], ['#freedom-progress-value', 'freedom.completion'], ['#freedom-formulas', 'freedom.forecast'], ['#safety-months', 'freedom.safety'], ['#freedom-chart', 'freedom.chartTitle'], ['#freedom-chart', 'freedom.chartHint'],
         ['#insights-title', 'insights.title'], ['[data-section="insights"] .section-heading p', 'insights.subtitle'], ['#unpaid-insight', 'insights.unpaid'], ['#unpaid-insight-note', 'insights.unpaidHint'], ['#commute-insight', 'insights.commuteOvertime'], ['#commute-insight + .subtle', 'insights.commuteHint'], ['#expense-days-insight', 'insights.expenseDays'], ['#expense-days-insight + .subtle', 'insights.expenseDaysHint'], ['#savings-ranking', 'insights.ranking'], ['#scenario-form .panel-title span', 'insights.scenarios'], ['label[for="commute-slider"]', 'field.commuteReduction'], ['label[for="overtime-slider"]', 'field.overtimeReduction'], ['label[for="salary-slider"]', 'field.salaryIncrease'], ['#scenario-form > .subtle', 'insights.scenarioHint'], ['#scenario-conclusion', 'insights.conclusion'],
-        ['#mobile-nav [data-target="dashboard"] span', 'nav.mobile.dashboard'], ['#mobile-nav [data-target="hourly"] span', 'nav.mobile.hourly'], ['#mobile-nav [data-target="expenses"] span', 'nav.mobile.expenses'], ['#mobile-nav [data-target="monthly"] span', 'nav.mobile.monthly'], ['#mobile-nav [data-target="freedom"] span', 'nav.mobile.freedom'], ['#mobile-nav [data-target="insights"] span', 'nav.mobile.insights']
+        ['#mobile-nav [data-target="dashboard"] span', 'nav.mobile.dashboard'], ['#mobile-nav [data-target="hourly"] span', 'nav.mobile.hourly'], ['#mobile-nav [data-target="expenses"] span', 'nav.mobile.expenses'], ['#mobile-nav [data-target="monthly"] span', 'nav.mobile.monthly'], ['#mobile-nav [data-target="life"] span', 'nav.mobile.life'], ['#mobile-nav [data-target="freedom"] span', 'nav.mobile.freedom'], ['#mobile-nav [data-target="insights"] span', 'nav.mobile.insights'], ['#mobile-nav [data-target="vault"] span', 'nav.mobile.vault']
       ];
       textMap.forEach(([selector, key]) => {
         const node = $(selector);
@@ -2540,8 +2540,10 @@ function sanitizeImport(payload) {
       const dSel = box.querySelector('.dp-d');
       if (!dSel) return null;
       const total = dpDayCount(box);
+      /* 先读旧值再重建：否则新选项一出现就变成 1，切月会把日期重置到 1 号 */
+      const prev = Math.max(1, Math.floor(Number(keep !== undefined ? keep : dSel.value) || 1));
       dSel.innerHTML = Array.from({ length: total }, (_, i) => `<option value="${i + 1}">${i + 1}日</option>`).join('');
-      dSel.value = String(Math.min(keep || Number(dSel.value) || 1, total));
+      dSel.value = String(Math.min(prev, total));
       return dSel;
     }
     function dpWrite(box) {
