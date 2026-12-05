@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.5">
+  <meta name="app-version" content="2.6.6">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -924,6 +924,45 @@
     .decor-coin.c6{width:18px;height:18px}
     .decor-coin.c7{width:26px;height:26px}
   }
+  /* ================= 2.6.6 手机端专项 ================= */
+  @media(max-width:767px){
+    /* 顶栏：主题 / 设置两个圆按钮贴到最上边右侧，状态徽章单独一行 */
+    .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;row-gap:10px;align-items:start}
+    .topbar-copy{grid-column:1;grid-row:1;min-width:0}
+    .topbar .topbar-theme-btn{grid-column:2;grid-row:1;margin-left:0;align-self:start}
+    .topbar .topbar-logo-btn{grid-column:3;grid-row:1;align-self:start}
+    .topbar .sync-badge{grid-column:1 / -1;grid-row:2;justify-self:start;margin-left:0}
+
+    /* 时薪页：真实时薪提到「工作时间参数」上方 */
+    .grid.two.hourly-pair{align-items:start}
+    .grid.hourly-left,.grid.hourly-right{display:contents}
+    .hourly-left .hourly-top{order:1}
+    .hourly-right .hourly-top{order:2}
+    #profile-form{order:3}
+    .hourly-right .hourly-grow{order:4}
+
+    /* 月结页：最近完整月平均存款提到最上面 */
+    .page-section[data-section="monthly"].active{display:flex;flex-direction:column}
+    [data-section="monthly"]>.grid.two,[data-section="monthly"]>.grid.two>.grid{display:contents}
+    [data-section="monthly"] .avg-card{order:0;align-self:stretch}
+    [data-section="monthly"] #monthly-form{order:1;margin-top:16px;align-self:stretch;width:auto}
+    [data-section="monthly"] .records-card{order:2;margin-top:16px;align-self:stretch}
+
+    /* 生活页：当前存款 / 贷款总额 / 每月待还 三卡提到最上面 */
+    .page-section[data-section="life"].active{display:flex;flex-direction:column}
+    [data-section="life"]>.life-hero{order:1}
+    [data-section="life"]>.life-kpis{order:2;margin-top:16px}
+    [data-section="life"]>.life-pair{order:3}
+    [data-section="life"]>.repay-card{order:4}
+
+    /* 水印：从页面正中缩到标题带（标题所在的小区域） */
+    .decor-pig{width:min(300px,62vw);top:-6px;transform:translate(-50%,0) rotate(-8deg);opacity:.065}
+    html[data-theme="dark"] .decor-pig{opacity:.075}
+    /* 计算过程：窄屏改「标签一行 + 公式一行」，长公式不再挤成竖条或溢出卡片 */
+    .formula-row{grid-template-columns:minmax(0,1fr);gap:3px;padding:11px 0}
+    .formula-row dd{text-align:left;font-size:13px;line-height:1.55;font-weight:650}
+
+  }
   /* 分类管理 / 二次确认小组件 */
   .cat-manage{margin-top:6px;border:1px dashed var(--line);background:transparent;color:var(--positive-strong);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;min-height:32px}
   .cat-manage .app-icon{width:14px;height:14px}
@@ -1425,8 +1464,8 @@
               <div data-page-node-id="jpYDaRUvQDcEyJYpEjOjlk" class="form-actions span-full"><button data-page-node-id="g3KP5NBSliGTRtJ271s2kh" class="primary" type="submit"><!--pnid:zyjehuH3Ul8Pcn4GyNzPpa-->保存月度总结</button><button data-page-node-id="frT9zWgpMWcFpFDJcoQytd" hidden id="monthly-cancel" type="button"><!--pnid:fOWIDYbrGGv2kHxVwZC6iq-->取消编辑</button></div>
             </form>
             <div data-page-node-id="J4LfyUDbtKXd21DqiUBIIk" class="grid">
-              <article data-page-node-id="QSLTzCqn2rxGC3bXsD2vWN" class="panel"><div data-page-node-id="gKPJHgMFBMCqyDjwHs41EI" class="kpi-label"><!--pnid:BaFfPmGb9LY0HkmVFYXbjw-->最近完整月平均存款</div><div data-page-node-id="M4ylCbedmvddsjrGgTH3ZJ" class="kpi-value positive" id="average-savings"><!--pnid:kzGrvm8c6CQcJLDhyC7WMn-->待补充</div><p data-page-node-id="8n8B1lV9ileV8QE1mHSM5f" class="subtle" id="average-savings-note"></p></article>
-              <article data-page-node-id="d38E4FCNBW1Kyw1fLIgPax" class="panel"><h3 data-page-node-id="VBoOCEqd4yYJwVCTTFyy8m"><!--pnid:29ydsYQkkU2CXhW9e7mP2w-->月度记录</h3><div data-page-node-id="h1ID6mU8pOA3sK3Cvv9YD0" class="record-list" id="monthly-list"></div></article>
+              <article data-page-node-id="QSLTzCqn2rxGC3bXsD2vWN" class="panel avg-card"><div data-page-node-id="gKPJHgMFBMCqyDjwHs41EI" class="kpi-label"><!--pnid:BaFfPmGb9LY0HkmVFYXbjw-->最近完整月平均存款</div><div data-page-node-id="M4ylCbedmvddsjrGgTH3ZJ" class="kpi-value positive" id="average-savings"><!--pnid:kzGrvm8c6CQcJLDhyC7WMn-->待补充</div><p data-page-node-id="8n8B1lV9ileV8QE1mHSM5f" class="subtle" id="average-savings-note"></p></article>
+              <article data-page-node-id="d38E4FCNBW1Kyw1fLIgPax" class="panel records-card"><h3 data-page-node-id="VBoOCEqd4yYJwVCTTFyy8m"><!--pnid:29ydsYQkkU2CXhW9e7mP2w-->月度记录</h3><div data-page-node-id="h1ID6mU8pOA3sK3Cvv9YD0" class="record-list" id="monthly-list"></div></article>
             </div>
           </div>
         </section>
@@ -1482,7 +1521,7 @@
             </section>
           </div>
 
-          <div class="grid three" style="margin-top:16px">
+          <div class="grid three life-kpis" style="margin-top:16px">
             <article class="panel"><div class="kpi-label">当前存款</div><div class="kpi-value positive" id="life-deposit">¥0</div><p class="kpi-note" id="life-deposit-note">所有银行账户合计</p></article>
             <article class="panel"><div class="kpi-label">贷款总额</div><div class="kpi-value expense-color" id="life-loan-total">¥0</div><p class="kpi-note" id="life-loan-note">还没有录入贷款</p></article>
             <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
@@ -1720,7 +1759,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.5</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.6</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1853,7 +1892,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.5';
+var APP_VERSION = '2.6.6';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
