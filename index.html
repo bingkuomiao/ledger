@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.1">
+  <meta name="app-version" content="2.6.2">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -376,9 +376,9 @@
     .grid.dash-stack > * { flex: 0 0 auto; }
     .grid.dash-stack > .panel.soft:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .dashboard-form-card { display: flex; flex-direction: column; }
-    /* 表单撑满卡片：输入行均匀铺开，主按钮落在底部，按钮下方不再留大块空白 */
-    .dashboard-form-card > #dashboard-expense-form { flex: 1 1 auto; align-content: space-between; row-gap: 18px; }
-    .dashboard-form-card > .subtle { margin: 10px 0 0; }
+    /*/* 2.6.2 表单回到上上版（2.5.1）的原生紧凑高度：不做 space-between，不给额外行距 */
+    .dashboard-form-card > #dashboard-expense-form { flex: 1 1 auto; align-content: space-between; row-gap: 14px; }
+    .dashboard-form-card > .subtle { margin: 0; }
     .grid.two.hourly-pair { align-items: stretch; }
     .grid.two.hourly-pair > * { align-self: stretch; }
     .grid.hourly-stack { display: flex; flex-direction: column; }
@@ -561,6 +561,20 @@
     @media (min-width: 1180px) {
       .grid.dashboard { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.72fr); }
       .dashboard-form-card { position: sticky; top: 24px; }
+      /*/* 2.6.2 今日页左列三段收紧：高度刚好接住右侧表单的自然高度，底边齐平 */
+      .grid.dash-stack { gap: 6px; }
+      .grid.dash-stack > * { flex: 1 1 auto; }
+      .grid.dash-stack > .panel,
+      .grid.dash-stack > .grid.two > .panel { padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; }
+      .grid.dash-stack .kpi-value { font-size: clamp(26px, 3.5vw, 38px); }
+      .grid.dash-stack .progress-track { height: 8px; margin: 7px 0 0; }
+      .grid.dash-stack .kpi-note { font-size: 12px; line-height: 1.45; }
+      .grid.dash-stack .dashboard-monthly { font-size: 1.05rem; }
+      .grid.dash-stack .icon-base { width: 32px; height: 32px; min-width: 32px; }
+    }
+    @media (min-width: 1400px) {
+      /*/* 2.6.2 「刚刚花掉的时光」每行三列（窄一些的桌面仍保持两列，避免日期折行） */
+      .recent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 767px) {
       .hero-heading { align-items: flex-start; }
@@ -1307,7 +1321,7 @@
                 </article>
               </div>
               <article data-page-node-id="xe2wzNlaafAzdbmGV8Q4wY" class="panel sun">
-                <div data-page-node-id="TPVdnd2j9R0F0VEdeiswHh" class="kpi-head"><div data-page-node-id="IKWu05ADNm4qezpsfXvJLy" class="kpi-label"><!--pnid:pdBpABYurSsYNlJFyoO6UQ-->存款覆盖贷款</div><span data-page-node-id="ZN0VwpWcbG6bPyidVwnWAH" class="icon-base"><svg data-page-node-id="moq3WBhUyXQ26OQnn4lLHO" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="Tm5rAB6tbFDJM45tQ9JTe6" href="#icon-target"></use></svg></span></div>
+                <div data-page-node-id="TPVdnd2j9R0F0VEdeiswHh" class="kpi-head"><div data-page-node-id="IKWu05ADNm4qezpsfXvJLy" class="kpi-label"><!--pnid:pdBpABYurSsYNlJFyoO6UQ-->存款与贷款</div><span data-page-node-id="ZN0VwpWcbG6bPyidVwnWAH" class="icon-base"><svg data-page-node-id="moq3WBhUyXQ26OQnn4lLHO" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="Tm5rAB6tbFDJM45tQ9JTe6" href="#icon-target"></use></svg></span></div>
                 <div data-page-node-id="TfziwhCAVg198CDq7YNqQX" class="kpi-value positive" id="dashboard-freedom"><!--pnid:z9O6OhZgyu8nvQUy3YpkWV-->0%</div>
                 <div data-page-node-id="z1oOdqWCyDGJfHjRoVqmYH" aria-hidden="true" class="progress-track"><div data-page-node-id="OOJeAg8d0G92WubVP9VCgX" class="progress-fill" id="dashboard-progress"></div></div>
                 <p data-page-node-id="ajbVgHUKL1nkOG7gy1uvwT" class="kpi-note" id="dashboard-freedom-note"></p>
@@ -1690,7 +1704,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.1</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.2</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1823,7 +1837,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.1';
+var APP_VERSION = '2.6.2';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
@@ -1916,7 +1930,7 @@ const I18N = {
     'action.exportJson': '导出 JSON', 'action.importJson': '导入 JSON', 'action.clearSamples': '清空示例', 'action.export': '导出', 'action.import': '导入', 'action.clearShort': '清示例',
     'action.viewAll': '查看全部', 'action.saveQuick': '保存并换算工时', 'action.saveExpense': '保存支出', 'action.cancelEdit': '取消编辑', 'action.saveMonthly': '保存月度总结', 'action.edit': '编辑', 'action.delete': '删除', 'action.loadMore': '再看 {count} 条',
     'theme.toDark': '切换深色', 'theme.toLight': '切换浅色',
-    'dashboard.title': '今天也要算清楚', 'dashboard.subtitle': '不是为了苛责每一笔钱，而是让每一小时更接近你想要的生活。', 'dashboard.realHourly': '真实时薪', 'dashboard.monthExpense': '本月支出', 'dashboard.freedomProgress': '存款覆盖贷款', 'dashboard.declaration': '每月待还', 'dashboard.depositCover': '存款覆盖贷款', 'dashboard.recent': '刚刚花掉的时光', 'dashboard.quickEntry': '现在记一笔',
+    'dashboard.title': '今天也要算清楚', 'dashboard.subtitle': '不是为了苛责每一笔钱，而是让每一小时更接近你想要的生活。', 'dashboard.realHourly': '真实时薪', 'dashboard.monthExpense': '本月支出', 'dashboard.freedomProgress': '存款与贷款', 'dashboard.declaration': '每月待还', 'dashboard.depositCover': '存款与贷款', 'dashboard.recent': '刚刚花掉的时光', 'dashboard.quickEntry': '现在记一笔',
     'field.amount': '金额', 'field.category': '分类', 'field.quickNote': '随手一句', 'field.date': '日期', 'field.note': '备注', 'placeholder.quickNote': '可不填，写一句更有记忆点', 'placeholder.expenseNote': '这笔体验是什么',
     'hourly.title': '我的时薪', 'hourly.subtitle': '老板想让我以为的数字，和生活实际拿走时间后剩下的数字，都摊开来看。', 'hourly.parameters': '工作时间参数', 'field.monthlySalary': '到手月薪', 'field.payMonths': '一年发薪月数', 'field.monthlyWorkCost': '每月为工作花的钱', 'field.dailyOfficeHours': '每天常规在公司小时', 'field.commuteMinutes': '单程通勤分钟', 'field.overtimeHours': '每周额外加班小时', 'hourly.hint': '在公司小时包含无法自由支配的午休，不含额外加班。输入变化会自动保存，所有数值采用年度口径。', 'hourly.nominal': '名义时薪', 'hourly.real': '真实时薪', 'hourly.nominalFormula': '到手月薪 ÷ 21.75 ÷ 8', 'hourly.calculation': '计算过程',
     'expenses.title': '10 秒记账', 'expenses.subtitle': '你不是乱花钱，你是在拿工时换体验。知道换了多少，选择就更踏实。', 'expenses.today': '今日支出', 'expenses.month': '本月支出', 'expenses.monthHours': '本月等价工时', 'expenses.entry': '记下一笔体验', 'expenses.recent': '最近记录',
