@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.7">
+  <meta name="app-version" content="2.6.8">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -948,12 +948,8 @@
     [data-section="monthly"] #monthly-form{order:1;margin-top:16px;align-self:stretch;width:auto}
     [data-section="monthly"] .records-card{order:2;margin-top:16px;align-self:stretch}
 
-    /* 生活页：当前存款 / 贷款总额 / 每月待还 三卡提到最上面 */
-    .page-section[data-section="life"].active{display:flex;flex-direction:column}
-    [data-section="life"]>.life-hero{order:1}
-    [data-section="life"]>.life-kpis{order:2;margin-top:16px}
-    [data-section="life"]>.life-pair{order:3}
-    [data-section="life"]>.repay-card{order:4}
+    /* 生活页三卡已在 HTML 里放到最上面，这里只需给大卡补一点上间距 */
+    .life-hero{margin-top:16px}
 
     /* 水印：从页面正中缩到标题带（标题所在的小区域） */
     .decor-pig{width:min(300px,62vw);top:-6px;transform:translate(-50%,0) rotate(-8deg);opacity:.065}
@@ -1473,6 +1469,12 @@
         <section aria-labelledby="life-title" class="page-section" data-section="life">
           <div class="section-heading"><div><h2 id="life-title">开心生活</h2><p>存款是底气，贷款是节奏。把每个银行账户和每月要还的钱放在一处看，心里就有数了。</p></div></div>
 
+          <div class="grid three life-kpis" style="margin-top:16px">
+            <article class="panel"><div class="kpi-label">当前存款</div><div class="kpi-value positive" id="life-deposit">¥0</div><p class="kpi-note" id="life-deposit-note">所有银行账户合计</p></article>
+            <article class="panel"><div class="kpi-label">贷款总额</div><div class="kpi-value expense-color" id="life-loan-total">¥0</div><p class="kpi-note" id="life-loan-note">还没有录入贷款</p></article>
+            <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
+          </div>
+
           <div class="life-hero">
             <div class="life-hero-copy">
               <p class="kpi-label">银行存款总数</p>
@@ -1521,12 +1523,7 @@
             </section>
           </div>
 
-          <div class="grid three life-kpis" style="margin-top:16px">
-            <article class="panel"><div class="kpi-label">当前存款</div><div class="kpi-value positive" id="life-deposit">¥0</div><p class="kpi-note" id="life-deposit-note">所有银行账户合计</p></article>
-            <article class="panel"><div class="kpi-label">贷款总额</div><div class="kpi-value expense-color" id="life-loan-total">¥0</div><p class="kpi-note" id="life-loan-note">还没有录入贷款</p></article>
-            <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
-          </div>
-
+          
           <section class="panel life-card repay-card" style="margin-top:16px">
             <h3 class="panel-title"><svg aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use href="#icon-target"></use></svg><span>还款</span></h3>
             <div class="bank-total"><span>贷款笔数 / 每月待还合计</span><b><span id="life-loan-count">0</span> 笔 · <span id="life-loan-monthly-total">¥0</span></b></div>
@@ -1759,7 +1756,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.7</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.8</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1892,7 +1889,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.7';
+var APP_VERSION = '2.6.8';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
