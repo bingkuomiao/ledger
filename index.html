@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.2">
+  <meta name="app-version" content="2.6.3">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -376,15 +376,22 @@
     .grid.dash-stack > * { flex: 0 0 auto; }
     .grid.dash-stack > .panel.soft:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .dashboard-form-card { display: flex; flex-direction: column; }
-    /*/* 2.6.2 表单回到上上版（2.5.1）的原生紧凑高度：不做 space-between，不给额外行距 */
+    /* 2.6.2 表单回到上上版（2.5.1）的原生紧凑高度：不做 space-between，不给额外行距 */
     .dashboard-form-card > #dashboard-expense-form { flex: 1 1 auto; align-content: space-between; row-gap: 14px; }
     .dashboard-form-card > .subtle { margin: 0; }
+    /* 2.6.3 时薪页：名义时薪移到左列顶部，工作时间参数紧随其下，与右侧「计算过程」等高、底边齐平 */
     .grid.two.hourly-pair { align-items: stretch; }
     .grid.two.hourly-pair > * { align-self: stretch; }
-    .grid.hourly-stack { display: flex; flex-direction: column; }
-    .grid.hourly-stack > .panel { flex: 0 0 auto; }
-    .grid.hourly-stack > .panel:last-child { flex: 1 1 auto; display: flex; flex-direction: column; }
-    .grid.hourly-stack > .panel:last-child .formula-list { flex: 1 1 auto; align-content: start; }
+    .grid.hourly-stack { display: flex; flex-direction: column; gap: 16px; }
+    .grid.hourly-stack > .hourly-top { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; }
+    .grid.hourly-stack > .hourly-grow { flex: 1 1 auto; min-height: 0; }
+    .grid.hourly-stack > .panel.hourly-grow:not(.form-grid) { display: flex; flex-direction: column; }
+    .grid.hourly-stack > .panel.hourly-grow .formula-list { flex: 1 1 auto; align-content: space-between; }
+    /* 2.6.3 记账页：最近记录与左侧表单卡等高，下边缘对齐 */
+    .grid.two.expense-pair { align-items: stretch; }
+    .grid.two.expense-pair > * { align-self: stretch; }
+    .grid.two.expense-pair > article.panel { display: flex; flex-direction: column; }
+    .grid.two.expense-pair .record-list { flex: 1 1 auto; align-content: start; }
     /* 2.6.0 生活页：存款 / 贷款 左右等高，还款独立成区 */
     .grid.two.life-pair { align-items: stretch; }
     .grid.two.life-pair > * { align-self: stretch; }
@@ -884,19 +891,26 @@
   .decor-coin.c6{top:16%;left:6%;width:26px;height:26px}
   .decor-coin.c7{bottom:8%;right:10%;width:38px;height:38px}
   /* 2.5.1 夜间模式：飘浮金币换成同尺寸星星（元素盒子尺寸不变，只换外观） */
+  /* 2.6.3 星星加重描边并做出体积感：外圈金色渐变（左上亮、右下暗）+ 更厚的内缩内芯 + 高光/暗面 + 落地投影 */
   html[data-theme="dark"] .decor-coin{
     border:0;border-radius:0;box-shadow:none;
-    background:#f3c05c;
+    background:linear-gradient(158deg,#fff7dc 0%,#fbd681 22%,#e0a63c 55%,#9a6a14 100%);
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-    filter:drop-shadow(0 0 7px rgba(255,208,110,.45));
-    opacity:.62;
+    filter:drop-shadow(0 4px 5px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,196,90,.35));
+    opacity:.8;
   }
   html[data-theme="dark"] .decor-coin::before{
-    content:"";position:absolute;inset:clamp(2px,9%,4px);
-    background:radial-gradient(circle at 32% 26%,#fffefe 0%,#fff8e6 48%,#ffe7b4 100%);
+    content:"";position:absolute;inset:clamp(3px,15%,7px);
+    background:radial-gradient(circle at 34% 24%,#fffef9 0%,#fff4d6 34%,#fbe0a6 66%,#e7b768 100%);
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   }
-  html[data-theme="dark"] .decor-coin::after{content:"";}
+  html[data-theme="dark"] .decor-coin::after{
+    content:"";position:absolute;inset:clamp(3px,15%,7px);
+    background:
+      radial-gradient(circle at 31% 20%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.28) 30%,rgba(255,255,255,0) 50%),
+      linear-gradient(152deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 34%,rgba(255,255,255,0) 54%,rgba(116,76,15,.32) 100%);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  }
   @media(prefers-reduced-motion:reduce){.decor-coin,.decor-pig{animation:none}}
   [data-section="dashboard"] .decor-pig{top:0;right:-4%}
   [data-section="dashboard"] .decor-pig.p2{bottom:-4%;left:-6%}
@@ -1053,21 +1067,34 @@
     animation:coinFloat 4.6s ease-in-out infinite;
   }
   /* 2.5.1 夜间模式：生活页三枚金币同样换成星星，盒子尺寸不变 */
+  /* 2.6.3 同样的厚描边 + 立体感处理 */
   html[data-theme="dark"] .life-coin{
-    background:#f3c05c;
-    border:0;border-radius:0;box-shadow:none;
+    background:linear-gradient(158deg,#fff7dc 0%,#fbd681 22%,#e0a63c 55%,#9a6a14 100%);
+    border:0;border-radius:0;
+    box-shadow:none;
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-    filter:drop-shadow(0 0 7px rgba(255,208,110,.4));
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(255,203,102,.45));
   }
   html[data-theme="dark"] .life-coin::before{
-    content:"";position:absolute;inset:clamp(1.5px,10%,3px);
-    background:radial-gradient(circle at 32% 26%,#fffefe 0%,#fff8e6 48%,#ffe7b4 100%);
+    content:"";position:absolute;inset:clamp(2.5px,15%,5px);
+    background:radial-gradient(circle at 34% 24%,#fffef9 0%,#fff4d6 34%,#fbe0a6 66%,#e7b768 100%);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  }
+  html[data-theme="dark"] .life-coin::after{
+    content:"";position:absolute;inset:clamp(2.5px,15%,5px);
+    background:
+      radial-gradient(circle at 31% 20%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.28) 30%,rgba(255,255,255,0) 50%),
+      linear-gradient(152deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 34%,rgba(255,255,255,0) 54%,rgba(116,76,15,.32) 100%);
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   }
   .life-coin.c1{ top:8%; left:2%; }
   .life-coin.c2{ bottom:14%; left:8%; width:28px; height:28px; font-size:13px; animation-delay:1.2s; }
   .life-coin.c3{ top:44%; right:-2%; width:24px; height:24px; font-size:11px; animation-delay:2.4s; }
   @keyframes coinFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+  /* 2.6.3 生活页星星改用支持伪元素的 span 承载（SVG 元素上画不出描边与高光两层） */
+  .life-star{ display:none; }
+  html[data-theme="dark"] .life-star{ display:grid; }
+  html[data-theme="dark"] .life-svg-coin{ display:none; }
   .bank-form{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto; gap:8px; margin-bottom:14px; }
   .bank-list{ display:grid; gap:8px; }
   .bank-row{
@@ -1351,7 +1378,12 @@
         <section data-page-node-id="qRJlXRa3LzDqsNzYnITlBW" aria-labelledby="hourly-title" class="page-section" data-section="hourly">
           <div data-page-node-id="WjwIG7avSPWf8Uy2LDZahU" class="section-heading"><div data-page-node-id="4vggHE8Q7P6K2xgppYeMlU"><h2 data-page-node-id="lpimfBNjJPE3cZHe8Q5UOZ" id="hourly-title"><!--pnid:XFeowiYPsLOBoxzRC18mQe-->我的时薪</h2><p data-page-node-id="hB4iRKcPnof4XmuohlEr00"><!--pnid:sN34l1FCFI245MkU1gpf0L-->老板想让我以为的数字，和生活实际拿走时间后剩下的数字，都摊开来看。</p></div></div>
           <div data-page-node-id="9X1pQugtrksmMsnpWkeIui" class="grid two hourly-pair">
-            <form data-page-node-id="FeLb0eppqzLOewF2AXuH6Y" class="panel form-grid two-cols" id="profile-form" novalidate>
+            
+            <div class="grid hourly-stack hourly-left">
+              <article data-page-node-id="d76Ky3xlaug7kIqWYHhjYT" class="panel hourly-top">
+                <div data-page-node-id="lC0oUaVkJCFBJ7HkE6QMrq" class="kpi-label"><!--pnid:CMza5wnFWeaxtjDNZVWz0A-->名义时薪</div><div data-page-node-id="5k7dheiWLPZvoTYymkUFY6" class="kpi-value" id="nominal-hourly"><!--pnid:4ppDs9UHPFUteQ8nOzl0Mt-->待设置</div><p data-page-node-id="5aZYHDk8HTkHvquBaVmaQA" class="subtle"><!--pnid:P6lrfsOKrMtSQECZjEt0EL-->到手月薪 ÷ 21.75 ÷ 8</p>
+              </article>
+            <form data-page-node-id="FeLb0eppqzLOewF2AXuH6Y" class="panel form-grid two-cols hourly-grow" id="profile-form" novalidate>
               <h3 data-page-node-id="66iznFW21ZK6qYSu7jxkmR" class="panel-title"><svg data-page-node-id="gpoRHJtN1FQDJRh5pEv9JH" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="0yRa5vVYkSVwuNWVOEHIJj" href="#icon-clock"></use></svg><span data-page-node-id="JXXbiTYYPgo7IGRjhk78IA"><!--pnid:B5jm6CsgzUoF765GnmknzZ-->工作时间参数</span></h3>
               <div data-page-node-id="XW9U5i2MfzdHt8LBXhTIMS" class="field"><label data-page-node-id="kN1xYNZ7Rlf4XnUqWTlzPd" for="monthly-salary"><!--pnid:SyyC2qGmrK7fSYjQGP01am-->到手月薪</label><input data-page-node-id="WdcwAKz2esNFG9CUyv2Erm" id="monthly-salary" inputmode="decimal" min="0" name="monthlySalary" step="0.01" type="number"></div>
               <div data-page-node-id="6NYUNPFs3mF1c2qgkjpqbx" class="field"><label data-page-node-id="65zHkW1QDIAWWJ2JDrfeIv" for="pay-months"><!--pnid:FRBCW1M8g3o9RQ8dIYmTHr-->一年发薪月数</label><input data-page-node-id="Ke5Ebg6MZMgFOhu9F7M74G" id="pay-months" inputmode="decimal" min="0" name="payMonths" step="0.1" type="number"></div>
@@ -1361,14 +1393,12 @@
               <div data-page-node-id="G8X9UWSbUCOVuviOCuS7Lr" class="field"><label data-page-node-id="ClDCM0bqULG8eI33KZNr4w" for="overtime-hours"><!--pnid:jXCTYHMviB67QQ8MZWepCV-->每周额外加班小时</label><input data-page-node-id="Wrmuf07HEdh5wqNzPtXIDH" id="overtime-hours" inputmode="decimal" min="0" name="weeklyOvertimeHours" step="0.5" type="number"></div>
               <p data-page-node-id="uumkWR8Crd6mj5FMMRFk56" class="span-full form-hint office-hours-hint"><!--pnid:R2mf9QIgwPrVvjOi5mOfKJ-->在公司小时包含无法自由支配的午休，不含额外加班。输入变化会自动保存，所有数值采用年度口径。</p>
             </form>
-            <div data-page-node-id="cJa4me9BUZaDWFVIvLX5p5" class="grid hourly-stack">
-              <article data-page-node-id="d76Ky3xlaug7kIqWYHhjYT" class="panel">
-                <div data-page-node-id="lC0oUaVkJCFBJ7HkE6QMrq" class="kpi-label"><!--pnid:CMza5wnFWeaxtjDNZVWz0A-->名义时薪</div><div data-page-node-id="5k7dheiWLPZvoTYymkUFY6" class="kpi-value" id="nominal-hourly"><!--pnid:4ppDs9UHPFUteQ8nOzl0Mt-->待设置</div><p data-page-node-id="5aZYHDk8HTkHvquBaVmaQA" class="subtle"><!--pnid:P6lrfsOKrMtSQECZjEt0EL-->到手月薪 ÷ 21.75 ÷ 8</p>
-              </article>
-              <article data-page-node-id="NP30dkX2G8IYemKUVjeZIb" class="panel">
+            </div>
+            <div class="grid hourly-stack hourly-right">
+              <article data-page-node-id="NP30dkX2G8IYemKUVjeZIb" class="panel hourly-top">
                 <div data-page-node-id="bEBXsvOOHsZv6jLIGMvSjS" class="kpi-label"><!--pnid:jrjw94gxPDUcrkahouO2GN-->真实时薪</div><div data-page-node-id="1ebdGz91qRcEz612xqCDXF" class="kpi-value positive" id="real-hourly"><!--pnid:StlnFY4NhG2ps6I6Q6QWYJ-->待设置</div><p data-page-node-id="jyjOFqfTv689JbjNbcTpFA" class="subtle" id="hourly-gap"></p>
               </article>
-              <article data-page-node-id="qF3AO8Ah1xh9xlabqEpa0p" class="panel"><h3 data-page-node-id="t8KbIjKT5b7voplFvyvcZZ"><!--pnid:D9J92PNatWEYxYJdylvOyJ-->计算过程</h3><dl data-page-node-id="fQDys0LdGjPSUV3x5xTYoC" class="formula-list" id="hourly-formulas"></dl></article>
+              <article data-page-node-id="qF3AO8Ah1xh9xlabqEpa0p" class="panel hourly-grow"><h3 data-page-node-id="t8KbIjKT5b7voplFvyvcZZ"><!--pnid:D9J92PNatWEYxYJdylvOyJ-->计算过程</h3><dl data-page-node-id="fQDys0LdGjPSUV3x5xTYoC" class="formula-list" id="hourly-formulas"></dl></article>
             </div>
           </div>
         </section>
@@ -1380,7 +1410,7 @@
             <article data-page-node-id="STFKOK4BT06idr6TXSJBm8" class="panel"><div data-page-node-id="1Y2Y0a5c2oGuaXJz8cURwb" class="kpi-label"><!--pnid:4cRL5IcWi8N6atS7LW86Pf-->本月支出</div><div data-page-node-id="5u7BtCChMd3fh33WaqCNzn" class="kpi-value expense-color" id="month-expense"><!--pnid:p1AoU1rBlzu0I8cU6TO63S-->¥0</div></article>
             <article data-page-node-id="zw5mMPsxpYu934yKWG8RQh" class="panel"><div data-page-node-id="t9oIDwKYcC0S6FQ6YfiXtc" class="kpi-label"><!--pnid:MGPPFx5g2oetpTDJFWH5UQ-->本月等价工时</div><div data-page-node-id="6bUdxiJqiBqXwsipierCow" class="kpi-value" id="month-expense-hours"><!--pnid:3LnHLWrBDLyMUlEiJSqurr-->待设置</div></article>
           </div>
-          <div data-page-node-id="Q0gTMZNgdqrvkwkv9IEsoe" class="grid two" style="margin-top:16px">
+          <div data-page-node-id="Q0gTMZNgdqrvkwkv9IEsoe" class="grid two expense-pair" style="margin-top:16px">
             <form data-page-node-id="rKJOa85nAYwXQoor3JRHgz" class="panel form-grid two-cols" id="expense-form">
               <h3 data-page-node-id="lAqETjpDVIZ2y81ePjIYAb" class="panel-title"><svg data-page-node-id="JqCfGLwkGKM4tIQocMhLiD" aria-hidden="true" class="app-icon" viewBox="0 0 24 24"><use data-page-node-id="AzMUY3z55YDSACXzlitPaT" href="#icon-receipt"></use></svg><span data-page-node-id="X0QQc6tQtFThWM3oq6xvhF"><!--pnid:eHkq8QEH4xb75Aw3lN31Pa-->记下一笔体验</span></h3>
               <input data-page-node-id="1ruEeXuMz7XVLYJiGJ7XwD" id="expense-editing-id" type="hidden">
@@ -1430,16 +1460,10 @@
             </div>
             <div class="life-figure" aria-hidden="true">
               <svg class="life-pig" viewBox="0 0 260 170"><use href="#piggy-only"></use></svg>
-              <svg class="life-coin c1" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg>
-              <svg class="life-coin c2" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg>
-              <svg class="life-coin c3" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg>
+              <svg class="life-coin life-svg-coin c1" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg><span class="life-coin life-star c1" aria-hidden="true"></span>
+              <svg class="life-coin life-svg-coin c2" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg><span class="life-coin life-star c2" aria-hidden="true"></span>
+              <svg class="life-coin life-svg-coin c3" viewBox="172 20 46 46" aria-hidden="true"><use href="#coin-only"></use></svg><span class="life-coin life-star c3" aria-hidden="true"></span>
             </div>
-          </div>
-
-          <div class="grid three" style="margin-top:16px">
-            <article class="panel"><div class="kpi-label">当前存款</div><div class="kpi-value positive" id="life-deposit">¥0</div><p class="kpi-note" id="life-deposit-note">所有银行账户合计</p></article>
-            <article class="panel"><div class="kpi-label">贷款总额</div><div class="kpi-value expense-color" id="life-loan-total">¥0</div><p class="kpi-note" id="life-loan-note">还没有录入贷款</p></article>
-            <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
           </div>
 
           <div class="grid two life-pair" style="margin-top:16px">
@@ -1470,6 +1494,12 @@
               </div>
               <div class="bank-list" id="life-loan-list"></div>
             </section>
+          </div>
+
+          <div class="grid three" style="margin-top:16px">
+            <article class="panel"><div class="kpi-label">当前存款</div><div class="kpi-value positive" id="life-deposit">¥0</div><p class="kpi-note" id="life-deposit-note">所有银行账户合计</p></article>
+            <article class="panel"><div class="kpi-label">贷款总额</div><div class="kpi-value expense-color" id="life-loan-total">¥0</div><p class="kpi-note" id="life-loan-note">还没有录入贷款</p></article>
+            <article class="panel sun"><div class="kpi-label">每月待还</div><div class="kpi-value" id="life-monthly">¥0</div><p class="kpi-note" id="life-monthly-note">按揭、分期都记在这里</p></article>
           </div>
 
           <section class="panel life-card repay-card" style="margin-top:16px">
@@ -1704,7 +1734,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.2</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.3</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1837,7 +1867,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.2';
+var APP_VERSION = '2.6.3';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';

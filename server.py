@@ -25,7 +25,7 @@ from datetime import datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse
 
-APP_VERSION = "2.6.2"
+APP_VERSION = "2.6.3"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # DATA_DIR 可由环境变量覆盖（飞牛应用挂持久化目录时使用）；本地直接运行则写同级 data/
