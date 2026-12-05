@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="app-version" content="2.6.4">
+  <meta name="app-version" content="2.6.5">
   <style data-page-node-id="Hi7WIJx3nSiaF8BqLF3rm3" data-pnid-children="6ofny4PgN3hfsQMM2aeXf6">
     :root {
       color-scheme: light;
@@ -876,9 +876,11 @@
   /* 金币单独一层放在内容之上，避免被卡片背景遮住；不拦截点击 */
   /* 1.9.3 金币容器固定覆盖整个屏幕（含页头与顶部区域），金币可飘到屏幕上边沿；z-index 15 在内容之上、侧边栏(20)/底部导航(30)/弹窗(70+)之下 */
   .page-coins{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-  .decor-pig{position:absolute;width:min(280px,26vw);height:auto;opacity:.13;filter:grayscale(.15);transform:rotate(-8deg);animation:pigDrift 11s ease-in-out infinite}
-  .decor-pig.p2{transform:rotate(10deg) scaleX(-1);animation-delay:3s;animation-duration:13s}
-  html[data-theme="dark"] .decor-pig{opacity:.14;filter:grayscale(.3) brightness(1.5)}
+  /* 2.6.5 每页小猪水印尺寸放大一倍并统一居中（原来按页四角分散） */
+  .decor-pig{position:absolute;width:min(560px,52vw);height:auto;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);opacity:.09;filter:grayscale(.15);animation:pigDrift 11s ease-in-out infinite}
+  /* 两只猪叠在同一个中心会糊成一团，居中后只保留一只，另一只隐藏 */
+  .decor-pig.p2{display:none}
+  html[data-theme="dark"] .decor-pig{opacity:.1;filter:grayscale(.3) brightness(1.5)}
   @keyframes pigDrift{0%,100%{translate:0 0}50%{translate:0 -10px}}
   .decor-coin{position:absolute;width:40px;height:40px;opacity:.5;border-radius:50%;border:4px solid #f6c95f;background:radial-gradient(circle at 34% 28%, #fffbea 0%, #fff2c7 48%, #f8d980 100%);box-shadow:0 2px 6px rgba(120,85,20,.2), inset 0 1px 2px rgba(255,255,255,.9);display:grid;place-items:center;will-change:transform}
   .decor-coin::after{content:"¥";font-size:16px;font-weight:800;line-height:1;color:#9a6a18;text-shadow:0 1px 0 rgba(255,255,255,.7)}
@@ -912,24 +914,8 @@
     clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
   }
   @media(prefers-reduced-motion:reduce){.decor-coin,.decor-pig{animation:none}}
-  [data-section="dashboard"] .decor-pig{top:0;right:-4%}
-  [data-section="dashboard"] .decor-pig.p2{bottom:-4%;left:-6%}
-  [data-section="hourly"] .decor-pig{bottom:2%;left:-5%;transform:rotate(8deg)}
-  [data-section="hourly"] .decor-pig.p2{top:2%;right:-6%}
-  [data-section="expenses"] .decor-pig{top:6%;left:-6%;transform:rotate(6deg)}
-  [data-section="expenses"] .decor-pig.p2{bottom:-4%;right:-6%}
-  [data-section="monthly"] .decor-pig{bottom:6%;right:-3%;transform:rotate(10deg)}
-  [data-section="monthly"] .decor-pig.p2{top:-2%;left:-6%}
-  [data-section="life"] .decor-pig{top:14%;left:-6%;transform:rotate(-10deg)}
-  [data-section="life"] .decor-pig.p2{bottom:-4%;right:-6%}
-  [data-section="freedom"] .decor-pig{top:2%;right:-5%}
-  [data-section="freedom"] .decor-pig.p2{bottom:-4%;left:-6%}
-  [data-section="insights"] .decor-pig{bottom:4%;left:-4%;transform:rotate(9deg)}
-  [data-section="insights"] .decor-pig.p2{top:-2%;right:-6%}
-  [data-section="vault"] .decor-pig{top:8%;right:-5%;transform:rotate(-5deg)}
-  [data-section="vault"] .decor-pig.p2{bottom:-4%;left:-6%}
   @media(max-width:767px){
-    .decor-pig{width:44vw;opacity:.06}
+    .decor-pig{width:88vw;opacity:.06}
     .decor-coin.c1{width:32px;height:32px}
     .decor-coin.c2{width:20px;height:20px}
     .decor-coin.c3{width:20px;height:20px}
@@ -1734,7 +1720,7 @@
 
             <p class="about-sec" id="settings-sec-about">关于</p>
             <div class="about-rows">
-              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.4</span></div>
+              <div class="about-row"><span class="k">版本</span><span class="v" id="about-version">v2.6.5</span></div>
               <div class="about-row"><span class="k">构建日期</span><span class="v" id="about-build">2026-12-04</span></div>
               <div class="about-row"><span class="k">当前账号</span><span class="v" id="about-user">—</span></div>
               <div class="about-row"><span class="k">数据位置</span><span class="v" style="display:inline-flex;align-items:center"><button class="set-mini" id="dataloc-copy" type="button" style="min-height:28px;padding:3px 11px;font-size:12px">复制位置</button></span></div>
@@ -1867,7 +1853,7 @@
 var SYNC_SAVEDAT_KEY = 'wb_worker_ledger_savedAt_v1';
 var AUTH_TOKEN_KEY = 'wb_worker_ledger_token_v1';
 var AUTH_LAST_USER_KEY = 'wb_worker_ledger_last_user_v1';
-var APP_VERSION = '2.6.4';
+var APP_VERSION = '2.6.5';
 var APP_BUILD = '2026-12-04';
 var AUTH = { token: '', user: '', mode: 'login', pending: false, serverVersion: '' };
 var CURRENT_USER = '';
